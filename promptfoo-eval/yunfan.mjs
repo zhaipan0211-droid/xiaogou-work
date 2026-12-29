@@ -1,0 +1,82 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { parseEnv } from 'node:util';
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const runtime = path.resolve(here, '../Yunfan-Work-3.0/运行版');
+const binary = path.resolve(here, '../Yunfan-Work-1.0/.runtime/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh');
+const src = path.join(runtime, 'home/profiles/yunfan');
+const read = f => fs.readFileSync(f, 'utf8');
+const mkdir = dir => fs.mkdirSync(dir,{recursive:true,mode:0o700});
+
+// Keep the 3.0 business profile, using Harness's single-task interface in place of the web UI.
+function prepare() {
+  const runs = path.join(here, '.runs');
+  mkdir(runs);
+  const run = fs.mkdtempSync(path.join(runs,'trial-'));
+  const home = path.join(run,'home'), work = path.join(run,'work');
+  const profile = path.join(home,'profiles/yunfan');
+  mkdir(profile);
+  mkdir(path.join(work,'云帆Work产出'));
+  fs.symlinkSync(path.join(runtime,'home/skills'),path.join(home,'skills'),'dir');
+  fs.symlinkSync(path.join(src,'node_modules'),path.join(profile,'node_modules'),'dir');
+  fs.copyFileSync(path.join(src,'cordis.yml'),path.join(profile,'cordis.yml'));
+  const pkg = JSON.parse(read(path.join(src,'package.json')));
+  pkg.dsh.profile.bundles = pkg.dsh.profile.bundles.filter(x=>x!=='dsh-yunfan-brand')
+    .map(x=>x==='@deepseek-ai/dsh-web-app'?'@deepseek-ai/dsh-headless':x);
+  const config = read(path.join(src,'cordis.patch.yml')).split(/(?=^- (?:id: |insert:))/m)
+    .filter(section=>!/^-[ ]id: (ui-settings-general|ui-chat|workspace-controller)\s/.test(section))
+    .map(section=>{
+      if(!section.startsWith('- id: preset-standard')) return section;
+      // Headless mounts tools at the top level. Mount the same office allowlist there.
+      const scope=section.match(/      - id: yunfan-office-scope\n        name: dsh-yunfan-write-guard\/scope\n/);
+      if(!scope) throw Error('找不到云帆工具限制');
+      return '- insert:\n'+scope[0].replace(/^  /gm,'');
+    }).join('');
+  for (const required of ['system-prompt','agent-default-model','yunfan-office-scope','mcp-yunfan-oa','weknora']) {
+    if (!config.includes('id: '+required)) throw Error('云帆配置缺少 '+required);
+  }
+  fs.writeFileSync(path.join(profile,'package.json'), JSON.stringify(pkg));
+  fs.writeFileSync(path.join(profile,'cordis.patch.yml'),config);
+  return {home,work,run};
+}
+
+export async function callAgent(question,check=false) {
+  const {home,work,run} = prepare();
+  const values = parseEnv(read(path.join(runtime,'yunfan.env')));
+  const env = {TZ:'Asia/Shanghai',DSH_HOME:home,YUNFAN_WORK:work,YUNFAN_READ_ONLY:'1'};
+  for(const k of ['HOME','PATH','TMPDIR','LANG','USER','SHELL']) if(process.env[k]) env[k]=process.env[k];
+  for(const k of ['AIHUBMIX_API_KEY','YUNFAN_OA_KEY','YUNFAN_KB_KEY','YUNFAN_KB_URL','YUNFAN_OA_URL']) {
+    if(!values[k]) throw Error('缺少云帆配置 '+k);
+    env[k]=values[k];
+  }
+  for(const k of ['NO_PROXY','no_proxy']) if(values[k]) env[k]=values[k];
+  function redact(text) {
+    for(const v of Object.values(values)) if(v && v.length>6) text=text.replaceAll(v,'***');
+    return text.replace(/Bearer [^\s"']+/gi,'Bearer ***').replace(/sk-[\w-]{10,}/g,'***');
+  }
+  const args=['--profile','yunfan',...(check?['--dump-config']:['--approval-policy','never','-'])];
+  const {stdout,stderr,error}=await new Promise(resolve=>{
+    const child=execFile(binary,args,{env,cwd:work,timeout:150000,maxBuffer:8*1024*1024},
+      (error,stdout,stderr)=>resolve({stdout,stderr,error}));
+    child.stdin.on('error',()=>{});
+    child.stdin.end(check?'':question);
+  });
+  const detail=redact(stderr).split('\n').filter(x=>!x.includes('codesign_util.cc')).join('\n').trim();
+  if(error) throw Error((error.killed?'云帆运行超时': '云帆启动或调用失败')+' '+detail.slice(0,600));
+  if(check) return {configured: ['yunfan-office-scope','yunfan-write-guard','deepseek-v4.1-flash','yunfan_oa','dsh-headless','weknora'].filter(k=>stdout.includes(k)),detail:detail.slice(0,350)};
+  const audit=path.join(home,'audit.jsonl');
+  const calls=fs.existsSync(audit)?read(audit).trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)):[];
+  const output=redact(stdout.trim());
+  if(!output) throw Error('云帆未返回文本 '+detail.slice(0,300));
+  return {output,metadata:{run:path.basename(run),calls,readOnly:true}};
+}
+
+export default class YunfanProvider {
+  id(){return 'yunfan-work-3.0-readonly'}
+  async callApi(prompt) {
+    try {return await callAgent(prompt)} catch(e){return {error:e.message}}
+  }
+}

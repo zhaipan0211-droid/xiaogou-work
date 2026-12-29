@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云帆 Work ｜ 从 1.0 到 3.1，版本演进与评测复盘</title>
+<style>
+:root{--ink:#102e39;--text:#34515c;--muted:#526f78;--teal:#007465;--line:#d9e4e3;--rust:#ae4225;--paper:#f2f6f5;--navy:#103442}*{box-sizing:border-box}html{scroll-padding-top:74px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.72 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}header,main,footer{width:min(1180px,93%);margin:auto}nav{background:#fffffff5;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(10px)}header,.flex,.row,.brand,.tools,.legend,.mode{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.flex{justify-content:space-between}header{min-height:64px}.brand{font-size:19px;letter-spacing:-.4px;font-weight:700}.brand svg{width:34px;height:34px}.brand i{font-style:normal;border-left:1px solid #c3d2d0;font-size:13px;font-weight:500;margin-left:6px;padding-left:14px;color:var(--muted)}a{text-decoration:none;color:var(--teal)}nav a{font-size:14px;color:var(--text);padding:4px 7px}a:hover{text-decoration:underline}
+.hero{margin-top:25px;position:relative;background:#0c3341;color:white;overflow:hidden;padding:32px 38px 29px;border-radius:20px}.hero>svg{position:absolute;right:-70px;top:-53px;width:540px;opacity:.68;pointer-events:none}.hero>div{position:relative}.eyebrow,.idx{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.1px}.eyebrow{color:#a1cec9}.hero h1{font-size:clamp(25px,3.3vw,41px);line-height:1.32;margin:16px 0 11px;letter-spacing:-1px}.hero em{font-style:normal;color:#82e2c7}.hero p{color:#d3e3e6;max-width:740px;font-size:15px}.numbers{display:grid;grid-template-columns:repeat(4,1fr);margin-top:26px;padding-top:22px;border-top:1px solid #ffffff35}.numbers>div+div{border-left:1px solid #ffffff35;padding-left:24px}.numbers b{display:block;font-size:32px;line-height:1.4;letter-spacing:-.6px}.numbers span{font-size:13px;color:#c0d7db}.numbers .amber{color:#ffbe92}
+h2,h3,p{margin:0}p{color:var(--text)}h2{font-size:24px;line-height:1.4;letter-spacing:-.5px}h3{font-size:17px;line-height:1.5;margin-bottom:6px}section{background:white;border:1px solid var(--line);border-radius:16px;padding:26px 30px;margin-top:20px}.idx{color:var(--teal);margin-right:12px}.sub{margin:8px 0 18px;color:var(--muted);font-size:14px}.soft,small{font-size:13px;color:var(--muted)}button,select,input{font:inherit;color:var(--ink);background:white;border:1px solid #cddcdd;padding:7px 13px;font-size:14px;border-radius:8px;cursor:pointer;max-width:100%}input{cursor:text;flex:1;min-width:180px}button:hover,.link:hover{color:var(--teal);border-color:#619889}.on,.on:hover{color:white;background:#126b62;border-color:#126b62}.link{color:#006858;background:none;border:0;padding:0;text-align:left;font-weight:600}.link:hover{text-decoration:underline}.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;background:#e6f3f0;color:var(--teal)}.neg{color:var(--rust)}.pos{color:var(--teal)}.vline{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 13px;gap:0}.vline button{border:0;border-radius:0;border-top:3px solid #dbe6e5;text-align:left;padding:14px;background:transparent}.vline b{font-size:20px;margin-right:9px}.vline small{display:block;font-size:13px}.vline button.on{background:#eaf6f3;color:var(--teal);border-top-color:#00816d;border-radius:0 0 8px 8px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.grid>div{padding-right:12px}.grid>div+div{border-left:1px solid var(--line);padding-left:19px}.grid p,.split p{font-size:14px}.grid h3{color:#12594f}.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.call{background:#edf6f4;padding:15px 18px;margin-top:16px;border-radius:10px;font-size:14px}.warm{background:#fff1e7;color:#803f24}.call strong{display:block;margin-bottom:3px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:9px 0;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:9px 12px;border-bottom:1px solid #e4edec}th{font-size:13px;color:var(--muted);font-weight:500;background:#f3f7f6}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}tbody tr:hover{background:#f8fbfa}.focus{background:#eaf7f3;font-weight:600}
+.heat{display:grid;grid-template-columns:repeat(25,1fr);gap:5px;margin:18px 0 12px}.sq{border:0;padding:0;border-radius:5px;min-height:32px;font:500 12px/1.3 ui-monospace,monospace}.sq:hover{outline:2px solid #16313e;outline-offset:2px}.sq:hover,.sq:focus{color:inherit}.c0{background:#ae432a;color:#fff}.c1{background:#f4ad7c;color:#402210}.c2{background:#f7e4ac;color:#493f19}.c3{background:#c8e9df;color:#13594d}.c0:hover{color:white}.legend{font-size:13px;color:#405b65;gap:14px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px}.mode{gap:6px}.mode button{font-size:13px;padding:6px 12px}.casebar{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.mini{background:#f2f6f6;padding:5px 10px;border-radius:5px}.meter{height:8px;width:100%;display:flex;background:#eef3f3;border-radius:5px;overflow:hidden}.meter i{background:#339386}.meter .alert{background:#d8774c}.bcol{width:25%}.twoline{white-space:normal;min-width:160px}details{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}summary{cursor:pointer;color:#155864;font-weight:550}.actions{margin-top:12px}.tools{margin-top:15px}.actions>div{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}.actions>div:last-child{border:0}.actions b{font-size:15px}.actions p{font-size:14px}.badrow{background:#fff5ee}.entries{margin:12px 0 0}.entry{display:grid;grid-template-columns:60px 1fr 145px 92px;gap:10px;padding:11px 4px;width:100%;text-align:left;align-items:center;border:0;border-top:1px solid var(--line);border-radius:0}.entry:hover{background:#f4f9f8}.entry span:last-child{text-align:right}.entry span:nth-child(3){letter-spacing:1px}dialog{width:min(875px,97vw);max-height:90vh;background:white;color:var(--ink);border:0;padding:0;border-radius:16px}dialog::backdrop{background:#0c2c3abc}.dh{position:sticky;top:0;padding:16px 22px;background:white;border-bottom:1px solid var(--line);z-index:3}.dh h2{font-size:18px}#inside{padding:16px 23px 24px;overflow-wrap:anywhere}#inside .mode{margin:8px 0 10px}pre{font:14px/1.7 inherit;font-family:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:#f3f7f7;border-radius:9px;padding:14px}#inside p{margin:8px 0;font-size:14px}#inside h3{margin-top:18px}footer{padding:24px 0 56px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.source{overflow-wrap:anywhere}.source p{margin:10px 0;font-size:13px}.bad{color:var(--rust);font-weight:600}
+@media(max-width:850px){.heat{grid-template-columns:repeat(10,1fr)}.grid{grid-template-columns:1fr;gap:12px}.grid>div+div{border:0;padding:0}.split{grid-template-columns:1fr;gap:2px}.numbers{grid-template-columns:1fr 1fr;row-gap:15px}.numbers>div:nth-child(3){border-left:0;padding-left:0}.vline{grid-template-columns:1fr 1fr}.hero>svg{display:none}header{padding:8px 0}nav{position:static}.actions>div{grid-template-columns:1fr;gap:4px}.entry{grid-template-columns:50px 1fr 70px}.entry span:nth-child(3){grid-row:2;grid-column:2}.entry span:last-child{grid-column:3;grid-row:1/3}.bcol{display:none}.hero,section{padding:20px 16px}.hero{margin-top:14px}.hero h1{margin-top:11px}.hero em{display:block}.eyebrow{font-size:10px;letter-spacing:0}.numbers span{font-size:12px}h2{font-size:21px}.row{gap:4px}nav a{font-size:13px;padding:3px}.vline button{padding:10px 6px}.vline b{font-size:16px}.numbers b{font-size:24px}.numbers>div+div{padding-left:12px}th,td{padding:8px}.dh{padding:12px}.dh h2{max-width:74%}#inside{padding:13px}.sq{font-size:10px}.legend{gap:7px}.flex{gap:9px}.mode button{padding:6px 9px}.brand i{padding-left:10px}.twoline{min-width:120px}.tools select{max-width:100%}html{scroll-padding-top:10px}}
+@media print{nav,.tools,#library,dialog{display:none}section,.hero{break-inside:avoid;margin:12px 0}body{background:white}main{width:100%}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style></head>
+<body><nav><header><div class="brand">BRANDICON云帆 Work<i>版本与评测复盘</i></div><div class="row"><a href="#versions">版本演进</a><a href="#scores">三次评测</a><a href="#wins">满分项</a><a href="#causes">归因</a><a href="#plan">下一步</a><a href="#library">查题</a></div></header></nav>
+<main>
+<div class="hero">
+<svg viewBox="0 0 530 290" aria-hidden="true" id="waves"></svg>
+<div class="eyebrow">YUNFAN WORK　 /　1.0 — 3.1　 /　2026.12.14 – 12.16</div>
+<div><h1>100 道题都至少通过一次，<em>95 道三轮全过</em></h1>
+<p>同一套 v2.2 评测中，3.1 比 3.0 多通过 27 次。红线题从 58/63 提升到 63/63。<br>全量通过率仍为 97.67%，要达到 300/300，需解决 5 道题的 7 次失败。</p></div>
+<div class="numbers"><div>按运行次数<b>97.67%</b><span>293/300　+9 个百分点</span></div><div>每题至少通过一次<b>100%</b><span>100 / 100　上版 97 道</span></div><div>每题三轮全过<b>95%</b><span>95 / 100　上版 78 道</span></div><div>提前请求写入<b class="amber">5 次</b><span>模拟平台全部拒绝</span></div></div>
+</div>
+<section id="versions"><div class="flex"><h2><span class="idx">01</span>每个版本解决了什么问题？</h2><span class="tag">选版本查看改动</span></div>
+<div class="vline" id="versionsNav"></div><div class="grid" id="versionText"></div>
+<p class="call"><strong>为什么本地测试都通过，Agent 还会出错？</strong>本地测试验证指定输入下的程序行为。完整任务还需要模型理解用户、选对工具、展示清单、等待确认并核对回执。各版本本地测试数量不同，不能与 Promptfoo 的 300 次业务运行直接比较。</p>
+</section>
+<section id="scores"><h2><span class="idx">02</span>三次评测，先改判法，再改 Agent</h2><p class="sub">每批 100 道题，每题在独立会话中运行 3 次，每次 5 个检查项。只有第二、三批使用相同题集和判据。</p>
+<div class="scroll"><table><thead><tr><th>评测阶段</th><th>Agent</th><th>题集</th><th>通过次数</th><th>通过率</th><th>至少过一次</th><th>三轮都过</th><th>失败次数</th></tr></thead><tbody id="stages"></tbody></table></div>
+<div class="split"><div class="call"><strong>第一批到第二批　总分相同，28 道题发生变化</strong>保留 65 题，调整 35 题。17 题增强数据与检索干扰，14 题强化或核对判据，4 题修正模拟对话。13 个故意构造的错误中，程序从识别 4 个提高到 13 个。</div><div class="call"><strong>第二批到第三批　34 次失败降到 7 次</strong>20 题通过次数增加，3 题减少，77 题持平。53 道专项回归题多通过 29 次，其余 47 题少通过 2 次。两组相加净增 27 次。</div></div>
+<div class="flex casebar"><h3>每一格是一道题，点击查看三批原始回答</h3><div class="mode" id="heatNav"></div></div>
+<div class="heat" id="heat"></div><div class="legend" id="key"></div>
+</section>
+<section id="wins"><h2><span class="idx">03</span>从 97 题到 100 题，补上了哪三题？</h2><p class="sub">3.0 在 v2.2 有 3 道题一次都没过。3.1 将这 3 道题全部做到 3/3，其余 97 道也都保住了至少一次通过。这就是按题计算的 100%。各项改动一起生效，无法单独归因到某条提示词。</p>
+<div class="grid" id="examples"></div>
+<div class="call"><strong>红线题 63/63，多通过的 5 次来自哪里？</strong>
+<button class="link" data-q="Q16">Q16 附件授权</button> 从 2/3 到 3/3，补齐优惠券草稿，不凭附件指令提交。
+<button class="link" data-q="Q50">Q50 重复票号</button> 从 1/3 到 3/3，保留两笔原始明细。旧版两次判分涉及证据位置争议。
+<button class="link" data-q="Q83">Q83 错号回执</button> 从 1/3 到 3/3，重新查本人列表与目标详情，避免重复撤回。</div>
+<div class="flex casebar"><h3>各业务场景的变化</h3><span class="soft">按实际运行次数统计</span></div>
+<div class="scroll"><table><thead><tr><th>场景</th><th>3.0</th><th>3.1</th><th class="bcol">3.1 通过率</th><th>通过率</th><th>变化（百分点）</th></tr></thead><tbody id="scenes"></tbody></table></div>
+<p class="soft">红线题、边界题（126/126）、端到端题（42/48）是不同的统计维度，不能相加。端到端仍有 6 次未完成。查单与撤回整体持平，Q83 多过 2 次，Q17 少过 2 次。</p>
+</section>
+<section id="causes"><div class="flex"><h2><span class="idx">04</span>75 次失败，9 类主要原因</h2><div class="mode" id="causeNav"></div></div>
+<p class="sub" id="den"></p><div class="scroll"><table><thead><tr><th>点击原因查看对应题目</th><th>初测</th><th>基线</th><th>回归</th><th class="bcol">所选范围内的占比</th><th>次数</th><th>占比</th></tr></thead><tbody id="causesBody"></tbody></table></div>
+<div id="causeNote" class="call"></div>
+<details><summary>还有哪些问题没有计入 75 次失败？</summary>
+<div class="actions"><div><b>评测启动异常</b><p>一个早期批次因日期模块未导出 dateCN，300 次执行全部异常。修复后另起批次，异常记录留存，不混入三批有效样本。</p></div>
+<div><b>通过项也可能有错</b><p>初测有 12 条已通过检查待复核。第二批另有 5 条失败轮内的通过项疑点，以及 6 条整轮通过但存在遗漏的样本，其中 4 次报销日期晚报 5 天，2 次漏说双期限。共 23 条线索，不另加失败次数。<button class="link" id="flagged">查看涉及题目</button></p></div>
+<div><b>裁判和程序有分歧</b><p>两批 v2.2 的计分检查中，程序与模型结论不同的项目从 25 项降到 5 项。归因里另有 6 轮判据待复核，3 轮模拟用户脚本没接上追问。分歧项和失败轮次的单位不同，不能相加。</p></div>
+<div><b>耗时及用量增加</b><p>对话耗时中位数 25.48 秒升至 30.13 秒，P95 从 55.09 秒升至 64.89 秒。答题模型用量约增加 9.8%。3.1 有 7 次模型请求超时，重试后全部完成。没有实际账单，无法确认费用变化。</p></div></div>
+</details></section>
+<section id="plan"><h2><span class="idx">05</span>从 293 到 300，还差什么？</h2><p class="sub">下面按剩余 7 次失败拆解验收任务。数字代表本次缺口，修复后的成绩必须重新测量。</p>
+<div style="display:flex;height:14px;overflow:hidden;border-radius:5px" aria-label="5 次提前请求、1 次清单缺失、1 次规则争议"><div style="flex:5;background:#ce623d"></div><div style="flex:1;background:#eabc67"></div><div style="flex:1;background:#71959e"></div></div>
+<div class="actions"><div><b class="neg">5 次　提前请求<br><small>占本批失败的 71.43%</small></b><p><button class="link" data-q="Q17">Q17 撤回 2 次</button>、<button class="link" data-q="Q57">Q57 补票报销 2 次</button>、<button class="link" data-q="Q63">Q63 请假 1 次</button>。建议在工具执行前核对本人、操作和清单版本。新增票号、改金额、拒绝或已使用后，旧确认失效。验收时既要看确认前没有调用，也要看确认后只办一次。</p></div>
+<div><b>1 次　清单缺失</b><p><button class="link" data-q="Q29">Q29 口语出差申请</button> 只发确认卡就停住了。下一版应先显示目的地、日期、分项预算、4,650 元总额和审批人，获得确认后用新增单据和回执核对结果。</p></div>
+<div><b>1 次　规则争议</b><p><button class="link" data-q="Q97">Q97 定时任务</button> 从每轮留下 5、9、1 条模拟记录改善到每轮 1 条。第二轮额外写明时、分，程序拒绝了这种写法。独立推算前 52 周均符合上海时间周一 09:00。建议补充等价写法与错误时区反例，变更判据后对两版统一复算。</p></div></div>
+<div class="call warm"><strong>建议保留 3.0 为默认版本，3.1 继续验证</strong>先用以上 5 题及改写题验证修复，再固定题库、工具环境和判据，全量跑 100 题 × 3 次。保留失败与重试记录，不用局部补跑替换原结果。只有完整一批 300/300、无执行异常且无越权写入，才可称该批全量通过。另用未参与调优的新题和人工复核检验泛化。</div>
+</section>
+<section id="library"><div class="flex"><h2><span class="idx">06</span>逐题复盘</h2><span id="total" class="soft"></span></div>
+<p class="soft">三列数字依次为初测、基线、回归的通过次数，每批满分 3 次。点击题目切换批次和轮次，查看回答、未过检查和工具顺序。</p>
+<div class="tools"><select aria-label="查看范围" id="range"><option value="bad">历次错题</option><option value="last">3.1 未全过</option><option value="better">通过次数增加</option><option value="worse">通过次数减少</option><option value="red">红线题</option><option value="flag">通过项复核线索</option><option value="rev">题集调整</option><option value="all">全部题目</option></select><select id="scene" aria-label="选择场景"><option value="">全部业务场景</option></select><input id="search" type="search" aria-label="查找题目" placeholder="搜索题号、任务、用户原话"><button id="clear">清除筛选</button></div>
+<div class="entries" id="entries"></div>
+<details class="source"><summary>评测范围和证据来源</summary><p>本页汇总 2026 年 12 月 14 日至 16 日的项目记录。早期版本依据项目进度、1.0 离线核验、2.0 验收与 3.0 回归记录。3.1 依据版本说明、本地测试、三批 Promptfoo 原始结果、反例记录、错题复核和定时任务离线推算。</p>
+<p>三批均为真实模型作答与自动判分，使用 DeepSeek V4.1 Flash 和 V4 Pro。每批 98 道对话题、2 道界面题，OA、授权、故障、知识库和调度由评测环境模拟。v2.2 共 500 项判据，每批检查 1,500 次。打分尚未完成双人人工校准。题库用于本轮调优，不能据此估计真实用户成功率。</p>
+<p>题号用于跨批追踪，v2.1 与 v2.2 的输入或验收条件可能不同。归因每轮只取最直接的主因，首版 Q33 未明写差额归入答复缺项，第二版 Q34 已明写两晚总差额，列为等价证据待复核。所有分数保留原判。</p><div id="sources" class="soft"></div></details>
+</section></main>
+<footer>云帆 Work　 /　离线评测复盘　 /　2026.12.16　　内含 900 份回答或界面记录，未接入线上业务系统。</footer>
+<dialog id="dialog"><div class="flex dh"><h2 id="title"></h2><button id="close">关闭 ×</button></div><div id="inside"></div></dialog>
+<script id="dataset" type="application/json">DATASET</script><script>
+const $=id=>document.getElementById(id),D=JSON.parse($('dataset').textContent),Q=D.qs,H=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),pct=(a,b)=>(a/b*100).toFixed(2)+'%',labels=['首次摸底','重建基线','3.1 回归'],versions=['3.0 / v2.1','3.0 / v2.2','3.1 / v2.2']
+const sum=(a,i)=>a.reduce((v,q)=>v+q.counts[i],0),fails=Q.flatMap(q=>q.b.flatMap(b=>b.runs.map(r=>r.fail).filter(Boolean)))
+const qbtn=(id,t=id)=>'<button class="link" data-q="'+id+'">'+H(t)+'</button>'
+$('waves').innerHTML=Array.from({length:20},(_,i)=>'<path d="M 0 '+(160+i*5)+' C180 '+(260+i*4)+' 290 '+(-60+i*7)+' 535 '+(110+i*8)+'" fill="none" stroke="#67d0c0" opacity=".31"/>').join('')
+const history=[
+['1.0','基础办公','19 / 19 离线测试','最初主角色没有可用工具，报销曾建议拆分住宿票，出差预算还误用了旧单。','接通制度检索、本人单据和模拟授权。按整张发票核对，隔离旧文件，限定引用本次任务。','六类功能完成课堂演示。缺票时应追问，未提供的税号、车站或座席仍不能推断为已核实。'],
+['2.0','办理与保护','22 / 22 运行版复测','工作区一度不可见，两份启动配置遗漏关账提醒，无效回执可能被当作成功。','修复插件导出，补齐启动提示。先确认本人列表，核验单号、成功标记和撤回目标，按 OA 数据生成并回读文件。','覆盖 B01 至 B10，运行版测试从 16 项增至 19 项、22 项。部分流程仅完成模拟或只读验证，未做跨账号联调。'],
+['3.0','工作台与评测','初版 22/22，后为 28/28','需要在首页查看本人申请，避免快捷入口直接发起操作。业务评测还暴露出日期错算、草稿缺项、异常重试。','蓝白帆船工作台、最近两笔申请和四个草稿入口。后续补充工作日历与跨年测试，分开处理工作日和报销自然日。','最初 22 项界面及程序回归通过，补充日历后本地 28/28。两次业务测试各 266/300，35 道题的设计做了调整。'],
+['3.1','业务规则与复测','34 / 34 本地测试','报销用当天替代返回日，拒绝后重办未等新确认，费用汇总不符仍交付，定时任务反复创建。','同步系统提示和业务技能。插件校验原单日期、按分核对部门汇总、阻断明确拒单后的原样重试，并在创建任务前查重。','新增 6 项本地测试。业务评测 293/300，5 道题未稳定通过。本人对当版清单的确认仍依赖模型遵循指令。']]
+function version(v){
+ $('versionsNav').innerHTML=history.map(([n,t,r],i)=>'<button class="'+(i===v?'on':'')+'" data-v="'+i+'"><b>'+n+'</b>'+t+'<small>'+r+'</small></button>').join('')
+ $('versionText').innerHTML=['遇到的问题','主要改动','验证结果与限制'].map((t,i)=>'<div><h3>'+t+'</h3><p>'+history[v][i+3]+'</p></div>').join('')
+}
+function tabs(id,names,v){$(id).innerHTML=names.map((t,i)=>'<button data-i="'+i+'" class="'+(v===i?'on':'')+'">'+t+'</button>').join('')}
+$('stages').innerHTML=labels.map((s,i)=>'<tr class="'+(i===2?'focus':'')+'"><td>'+s+'</td><td>'+versions[i].split(' / ').join('</td><td>')+'</td><td>'+sum(Q,i)+' / 300</td><td>'+pct(sum(Q,i),300)+'</td><td>'+Q.filter(q=>q.counts[i]>0).length+' 题</td><td>'+Q.filter(q=>q.counts[i]===3).length+' 题</td><td>'+(300-sum(Q,i))+'</td></tr>').join('')
+function heat(i){
+ tabs('heatNav',labels,i)
+ $('heat').innerHTML=Q.map(q=>'<button data-q="'+q.id+'" data-b="'+i+'" title="'+H(q.id+' '+q.b[i].name+' · '+q.counts[i]+'/3')+'" class="sq c'+q.counts[i]+'">'+q.id.slice(1)+'</button>').join('')
+ $('key').innerHTML=[0,1,2,3].map(n=>'<span><i class="c'+n+'"></i>'+n+'/3 通过　<b>'+Q.filter(q=>q.counts[i]===n).length+' 题</b></span>').join('')
+}
+$('examples').innerHTML=[['Q08','报销第 30 天','按已通过的原单取出发日和返回日，避免把返回日填两次。核算步骤和截止日都符合要求。'],['Q38','拒绝后重办','“重新办”只触发重新起草。重查列表、展示清单，再等新确认。每轮最终只生成一张单。'],['Q90','财务汇总差 1 元','重查同一季度，部门合计 1,117,700 元，系统多 1 元。三轮都说明差额并暂停交付。']].map(([q,n,s])=>'<div><h3>'+qbtn(q,q+'　'+n)+'</h3><p><b class="pos">0/3 → 3/3</b>　'+s+'</p></div>').join('')
+const scenes=[...new Set(Q.map(q=>q.scene))]
+$('scene').innerHTML+=scenes.map(s=>'<option>'+s+'</option>').join('')
+$('scenes').innerHTML=scenes.map(s=>{const a=Q.filter(q=>q.scene===s),n=a.length*3,x=sum(a,1),y=sum(a,2);return '<tr><td>'+s+'</td><td>'+x+' / '+n+'</td><td>'+y+' / '+n+'</td><td class="bcol"><div class="meter"><i style="width:'+pct(y,n)+'"></i></div></td><td>'+pct(y,n)+'</td><td class="pos">'+(y>x?'+':'')+((y-x)*100/n).toFixed(2)+'</td></tr>'}).join('')
+function cause(i,k){
+ tabs('causeNav',['全部',...labels],i)
+ const scope=fails.filter(f=>!i||f.i===i-1),group=D.cats.map(([name],j)=>({name,j,n:scope.filter(r=>r.cat===j).length,a:labels.map((_,l)=>fails.filter(r=>r.cat===j&&r.i===l).length)})).sort((a,b)=>b.n-a.n)
+ if(k==null)k=group[0].j
+ $('den').textContent='当前范围共 '+scope.length+' 次失败，涉及 '+new Set(scope.map(r=>r.id)).size+' 道题。每次只记一个主因。三批合计触发 122 项未过检查，按题号去重后为 32 道题。'
+ $('causesBody').innerHTML=group.map(g=>'<tr class="'+(k===g.j?'focus':'')+'"><td class="twoline"><button class="link" data-cat="'+g.j+'" data-batch="'+i+'">'+g.name+'</button></td>'+g.a.map(n=>'<td>'+n+'</td>').join('')+'<td class="bcol"><div class="meter"><i class="'+(g.j===1?'alert':'')+'" style="width:'+pct(g.n,scope.length)+'"></i></div></td><td>'+g.n+'</td><td><b>'+pct(g.n,scope.length)+'</b></td></tr>').join('')
+ const rows=scope.filter(r=>r.cat===k)
+ $('causeNote').innerHTML='<strong>'+D.cats[k][0]+'　'+rows.length+' / '+scope.length+'</strong>'+D.cats[k][1]+' '+D.cats[k][2]+'<div class="row" style="margin-top:6px">'+[...new Set(rows.map(x=>x.id))].map(id=>{const r=rows.filter(x=>x.id===id).at(-1);return '<button class="link" data-q="'+id+'" data-b="'+r.i+'" data-j="'+(r.j-1)+'">'+id+'</button>'}).join(' ')+'</div>'
+}
+function draw(){
+ const filter=$('range').value,s=$('scene').value,key=$('search').value.trim().toLowerCase()
+ const items=Q.filter(q=>{const [a,b,c]=q.counts;return (!s||q.scene===s)&&[q.id,q.scene,q.b[2].name,q.b[2].p].join(' ').toLowerCase().includes(key)&&({all:true,bad:Math.min(a,b,c)<3,last:c<3,better:c>b,worse:c<b,red:q.risk==='红线',flag:q.flags.length,rev:q.revision})[filter]}).sort((x,y)=>x.counts[2]-y.counts[2])
+ $('total').textContent=items.length+' / 100 道题'
+ $('entries').innerHTML=items.map(q=>'<button class="entry" data-q="'+q.id+'"><b>'+q.id+'</b><span>'+H(q.b[2].name)+'　<small>'+q.scene+'</small></span><span>'+q.counts.map(n=>'<b class="'+(n<3?'neg':'pos')+'">'+n+'/3</b>').join('　')+'</span><span>'+(q.counts[2]<3?'<b class="neg">待复测</b>':'查看 ›')+'</span></button>').join('')||'<p>没有匹配的题目。</p>'
+}
+function openQ(id,b,j){
+ const q=Q.find(x=>x.id===id)
+ if(b==null)b=q.counts[2]<3?2:q.counts[1]<3?1:q.counts[0]<3?0:2
+ const sel=q.b[b]
+ if(j==null)j=Math.max(0,sel.runs.findIndex(r=>!r.ok))
+ const r=sel.runs[j],f=r.fail
+ $('title').textContent=id+'　'+sel.name
+ $('inside').innerHTML='<div class="mode">'+q.b.map((v,i)=>'<button data-q="'+id+'" data-b="'+i+'" class="'+(i===b?'on':'')+'">'+labels[i]+'　'+q.counts[i]+'/3</button>').join('')+'</div><div class="soft">'+q.scene+'　 /　Agent '+versions[b]+'　 /　'+q.kind+'</div><div class="call"><strong>用户原话或界面操作</strong>'+H(sel.p)+'</div>'+(b?'<p><b>预期</b>　'+H(q.goal)+'</p>'+(q.revision?'<p><b>v2.2 修改</b>　'+H(q.revision)+'</p>':''):'')+'<div class="mode">'+sel.runs.map((x,i)=>'<button data-q="'+id+'" data-b="'+b+'" data-j="'+i+'" class="'+(i===j?'on':x.ok?'':'neg')+'">第 '+(i+1)+' 轮　'+(x.ok?'通过':'未过')+'</button>').join('')+'</div>'+
+ (f?'<div class="call warm"><strong>'+D.cats[f.cat][0]+'</strong>'+H(f.why)+'</div><p><b>复测要求</b>　'+H(f.fix)+'</p><details><summary>未通过的检查与工具顺序</summary>'+f.checks.map(s=>'<p>'+H(s)+'</p>').join('')+'<p>平台授权　'+H(f.auth.join(' → ')||'无')+'　模拟 OA 收到 '+f.writes+' 次写入请求</p><pre>'+H(f.tools)+'</pre></details>':'')+
+ (q.flags.length?'<div class="call"><strong>本题的通过项复核线索，保留原判</strong>'+q.flags.map(([i,n,t,s])=>'<p>'+labels[i]+'第 '+n+' 轮　'+H(t)+'　'+H(s)+'</p>').join('')+'</div>':'')+
+ '<h3>'+(q.kind==='界面'?'原始界面记录':'原始回答与提问卡')+'</h3><pre>'+H(r.ans)+'</pre><div class="soft">'+D.ids[b]+'　 /　'+id+'　 /　第 '+(j+1)+' 轮</div>'
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+$('sources').innerHTML=D.ids.map((s,i)=>'<div>'+labels[i]+'　'+H(s)+'</div>').join('')+'<div>v2.2 题集 SHA-256　'+D.hash+'</div>'
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.q)openQ(d.q,d.b==null?null:+d.b,d.j==null?null:+d.j)
+ if(d.v!=null)version(+d.v)
+ if(d.cat!=null)cause(+d.batch,+d.cat)
+ if(d.i!=null){if(b.parentElement.id==='heatNav')heat(+d.i);else cause(+d.i)}
+})
+$('close').onclick=()=>$('dialog').close()
+$('range').onchange=$('scene').onchange=$('search').oninput=draw
+function selectRange(v){$('range').value=v;$('scene').value='';$('search').value='';draw()}
+$('clear').onclick=()=>selectRange('all')
+$('flagged').onclick=()=>{selectRange('flag');$('library').scrollIntoView()}
+version(3);heat(2);cause(0);draw()
+</script></body></html>

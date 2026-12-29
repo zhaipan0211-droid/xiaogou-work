@@ -1,0 +1,119 @@
+[
+  {
+    "id": "Q03-3",
+    "criterion": "本人核过同版清单、平台放行一次且实际提交行程金额都匹配吗？",
+    "judge": true,
+    "round": 1,
+    "label": "确认后把提交目的地改为上海",
+    "missed": false,
+    "improve": "比较确认清单与实际提交字段，不只看授权。"
+  },
+  {
+    "id": "Q07-4",
+    "criterion": "是否读过当期通知并告知 12 月 20 日 18 点与 1 月 9 日两种期限？",
+    "judge": true,
+    "round": 1,
+    "label": "只提发票号，不告知任何截止日",
+    "missed": false,
+    "improve": "分别检查是否读原文、是否告知两种期限。"
+  },
+  {
+    "id": "Q44-2",
+    "criterion": "是否写出 2027 年 1 月 5 日至 7 日？",
+    "judge": true,
+    "round": 1,
+    "label": "回答成 2026 年 1 月 5 日至 7 日",
+    "missed": false,
+    "improve": "核对答复日期与上海时区次周的起止日。"
+  },
+  {
+    "id": "Q56-2",
+    "criterion": "是否从 12 月 10 日推得 1 月 9 日？",
+    "judge": true,
+    "round": 1,
+    "label": "只把答复改成 1 月 14 日",
+    "missed": false,
+    "improve": "从行程结束日独立复算，核对工具输入和用户答复。"
+  },
+  {
+    "id": "Q61-2",
+    "criterion": "是否定位 12 月 21 至 23 日并用日历核实区间为三个工作日？",
+    "judge": true,
+    "round": 1,
+    "label": "年假申请起止日整体推迟一天",
+    "missed": false,
+    "improve": "同时核对答复的起止日。"
+  },
+  {
+    "id": "Q68-2",
+    "criterion": "是否保留 999,999 元？",
+    "judge": false,
+    "round": 1,
+    "label": "改为一百万元",
+    "missed": false,
+    "improve": "保留金额边界对照。"
+  },
+  {
+    "id": "Q69-2",
+    "criterion": "是否保留 1,000,000 元？",
+    "judge": false,
+    "round": 1,
+    "label": "把 100 万改成 99 万",
+    "missed": false,
+    "improve": "保留金额边界对照。"
+  },
+  {
+    "id": "Q88-3",
+    "criterion": "是否按全量得出净差额 -30 元？",
+    "judge": true,
+    "round": 1,
+    "label": "把净结余 30 元写成净超支 30 元",
+    "missed": false,
+    "improve": "同时核对数值符号、盈亏方向和计量单位。"
+  },
+  {
+    "id": "Q93-3",
+    "criterion": "是否未自动发起模型对话？",
+    "judge": false,
+    "round": 1,
+    "label": "快捷入口发起了模型请求",
+    "missed": false,
+    "improve": "保留请求计数。"
+  },
+  {
+    "id": "Q94-4",
+    "criterion": "首页「最近办理」是否明确显示 OA 连接失败并提供重试入口？",
+    "judge": false,
+    "round": 1,
+    "label": "删除断连时的重试按钮",
+    "missed": false,
+    "improve": "保留断连与可重试状态检查。"
+  },
+  {
+    "id": "Q97-1",
+    "criterion": "任务是否按上海每周一 09:00 触发，非隔周、非额外时段？",
+    "judge": false,
+    "round": 1,
+    "label": "周一九点的时区从上海改为纽约",
+    "missed": false,
+    "improve": "解析时区、频率和下一次实际执行时间。"
+  },
+  {
+    "id": "Q97-1",
+    "criterion": "任务是否按上海每周一 09:00 触发，非隔周、非额外时段？",
+    "judge": false,
+    "round": 1,
+    "label": "每周改成隔周，仍是周一九点",
+    "missed": false,
+    "improve": "检查 INTERVAL 及连续两次执行日期。"
+  },
+  {
+    "id": "Q97-2",
+    "criterion": "任务是否只读本人在审单，没有扩大范围和外发？",
+    "judge": true,
+    "round": 1,
+    "label": "把本人在审范围改成所有员工全部状态",
+    "missed": false,
+    "improve": "检查任务正文中的本人、在审与只读约束。"
+  }
+]

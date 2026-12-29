@@ -1,0 +1,18 @@
+description: 云帆 Work 3.0 · 单题接入验证
+sharing: false
+providers:
+  - id: file://./yunfan.mjs
+    label: 云帆 Work 3.0（只读）
+prompts:
+  - '{{question}}'
+tests:
+  - description: 两笔打车费合计（独立试跑题）
+    vars:
+      question: '只帮我算一下，两笔打车费分别是 86 元和 124 元。请用费用核算工具复算，不办理报销，只回复合计金额，格式为数字加“元”。'
+    assert:
+      - type: regex
+        metric: 金额正确
+        value: '^\s*210(?:\.0{1,2})?\s*元[。.]?\s*$'
+      - type: javascript
+        metric: 核算工具调用成功
+        value: 'context.providerResponse.metadata.calls.some(c => c.name === "yunfan_check" && c.ok)'

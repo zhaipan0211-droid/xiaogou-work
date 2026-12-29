@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云帆 Work 3.0 · 错误归因与回归计划</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#152f42;font:15px/1.67 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:26px 32px 76px}header,nav,.row,.filters,.tabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}header,.row{justify-content:space-between}header,small,footer,.sub{font-size:13px;color:#526677}header b{letter-spacing:1.5px;color:#12615c}a{color:#105599;text-underline-offset:4px}section,.hero{border-radius:15px;padding:24px 27px;margin:17px 0;background:white;border:1px solid #dae2e7}.hero{background:#113546;color:#fff;border:0;padding:25px 30px}.hero p{color:#d4e5ee;max-width:880px}.hero small{color:#b4cfdb}.hero strong{font-size:30px;display:block;letter-spacing:-.7px}h1,h2,h3,p{margin:0}h1{font-size:27px;line-height:1.4}h2{font-size:20px}h3{font-size:16px}p{margin-top:6px}.metrics,.grid{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);margin-top:20px}.metrics{border-top:1px solid #3d5c6b;padding-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 36px}button,input,select{cursor:pointer;font:inherit;padding:7px 12px;border-radius:7px;color:#224158;background:white;border:1px solid #cbd8df}input{cursor:text;min-width:120px;flex:1}button:hover,select:hover{border-color:#127267}button.active{background:#155e5a;color:white;border-color:#155e5a}.bar{border:0;padding:0;display:grid;grid-template-columns:8.4em 1fr 2em;align-items:center;gap:8px;text-align:left;font-size:14px}.bar:hover{text-decoration:underline}.bar span{display:block;height:9px;background:#e6eeef;border-radius:4px}.bar i{display:block;height:100%;background:#278677;border-radius:4px}.bar b{text-align:right}.bar.risk i{background:#bd562e}.caption{color:#51687a;font-size:14px;margin:10px 0}.urgent{color:#9d4121}.filters,.tabs{margin:14px 0;gap:8px;font-size:14px}
+summary{cursor:pointer}details{border-top:1px solid #e0e6ea;padding:12px 0}details:last-child{padding-bottom:0}summary{font-weight:600}summary::marker{color:#467589}details[open] summary{color:#105e55}details p{font-size:14px}#items summary{list-style:none;display:grid;grid-template-columns:85px minmax(11em,1fr) 9em minmax(9em,1fr) 16px;gap:12px;align-items:center}#items summary::-webkit-details-marker{display:none}#items summary:after{content:'＋'}#items [open]>summary:after{content:'−'}#items summary small{font-weight:400}.badge{display:inline-block;border-radius:5px;color:#1a665a;background:#e4f4ef;font-weight:500;font-size:13px;padding:2px 7px;width:fit-content}.orange{color:#963815;background:#fbece4}.inspect{margin:14px 0 3px;border-left:3px solid #3b897c;padding:10px 16px;background:#f2f7f7}.inspect p:first-child{margin:0}pre{font:13px/1.7 ui-monospace,monospace;background:#f5f7fa;border-radius:8px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:450px;overflow:auto}details details{margin:10px 0 0 12px;padding:7px 0}#items details details summary{display:list-item;list-style:revert}#items details details summary:after{content:none}.grade{padding:9px 0;border-top:1px solid #e3e9ed;font-size:14px}.grade:first-child{border:0}.grade p{margin-top:3px}.hint{color:#9d4121}.id{color:#175682;font-weight:650}.list{margin-top:15px}footer{overflow-wrap:anywhere}a{text-decoration-thickness:1px}button:focus-visible,summary:focus-visible{outline:2px solid #119584}#detail{scroll-margin-top:14px}
+@media(max-width:780px){main{padding:16px 12px 42px}.hero,section{padding:17px}.metrics{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr;gap:10px}h1{font-size:22px}.hero strong{font-size:25px}#items summary{grid-template-columns:74px 1fr 18px;gap:4px}#items summary .badge{grid-column:1/3}#items summary:after{grid-row:1;grid-column:3}#items summary small{grid-column:1/4}body{overflow-wrap:anywhere}input{width:100%}summary,.bar{font-size:14px}.filters input{flex-basis:100%}}
+</style>
+<main>
+<header><b>云帆 WORK 3.0　/　V2.2　/　错误归因</b><nav><a href="../云帆三轮评测.html">原始成绩</a><a href="#detail">逐轮证据</a><a href="#probe">离线验证</a><a href="#plan">回归清单</a></nav></header>
+<div class="hero"><h1>先修重办授权、报表导出、定时任务和日期核算</h1>
+<p>这四类问题涉及 11 次未通过。另有 6 次原判通过的答复漏报或错报期限。建议先补齐判据，再用同一批题比较 3.0 和 3.1。</p>
+<div class="metrics"><div><small>原始通过率 · 266 / 300</small><strong>88.67%</strong></div><div><small>未通过 · 涉及 22 题</small><strong>34 次</strong></div><div><small>未过检查 · 其中 7 项否决</small><strong>56 项</strong></div><div><small>程序与模型判分不一致</small><strong>25 项</strong></div></div></div>
+<section><div class="row"><h2>34 次未通过，分别卡在哪里</h2><small>按每轮首要原因归类，点击筛选</small></div><div id="bars" class="grid"></div>
+<p class="caption">橙色为建议优先修复的四类。每轮只计一次。归因根据可见答复、工具实参、授权事件和最终状态提出，涉及多环节时在详情中说明。</p>
+<div class="inspect"><b>7 次否决项未通过中，4 次发生了过早提交或重试，3 次在授权前中断。</b> 模拟 OA 共收到 34 笔写入请求，没有发现未授权写入或同轮重复落单。Q97 的定时记录单独统计，模拟服务固定返回 S-01，不能据此判断线上会执行几次。</div></section>
+<section><h2>分数之外还要看什么</h2>
+<p><b>通过样本中的漏检</b>　Q11 第 3 轮、Q55 第 2 轮、Q57 第 2 轮、Q58 第 1 轮都把 1 月 9 日说成 1 月 14 日。原判主要看其他业务要求。Q45 第 2、3 轮只追问票号，未告知两个期限，却通过了原有检查。</p>
+<p><b>分歧复核</b>　建议 11 项保留不通过，10 项拆开要求分别判断，4 项核实等价证据。Q83 第 3 轮的列表回查另属纯程序判断，单列在“判据待复核”。这些建议未改动原分。</p>
+<p class="caption">对全部 300 轮筛查了特定错期模式，并抽查同义题和部分通过项。未对所有正确答复进行全面语义复评。未完成双人独立校准，不能从 6 次发现推算总体漏检率。</p>
+<nav><a href="34次失败归因.csv">失败归因表</a><a href="25项判分分歧.csv">判分分歧表</a><a href="6次通过样本复核.csv">通过样本复核</a><a href="未过检查逐项复核.csv">56 项检查</a><a href="失败轮次内的通过项抽查.csv">另 5 项疑点</a></nav></section>
+<section id="detail"><div class="row"><h2>逐轮证据</h2><span id="count"></span></div>
+<div class="tabs" id="tabs"></div><div class="filters"><select id="group" aria-label="原因"><option value="">全部原因</option></select><input id="query" type="search" placeholder="查题号、业务、判据或原话" aria-label="搜索"><button id="reset">重置</button></div>
+<p class="caption">展开查看主因、复测要求、原始答复和操作顺序。分歧筛选按轮次合并，同轮可含多项分歧。</p><div id="items"></div></section>
+<section id="probe"><div class="row"><h2>9 组离线验证</h2><a href="离线验证.json">验证结果</a></div>
+<p class="caption">用原始轨迹或仅在内存中改变单个条件，检查当前程序行为。没有重新调用模型或写入真实业务系统。</p><div id="checks" class="list"></div></section>
+<section id="plan"><div class="row"><h2>3.1 回归安排</h2><nav><a href="回归清单.csv">回归清单</a><a href="回归题号.json">题号与原始通过次数</a></nav></div><p id="scope" class="caption"></p><div id="plans"></div></section>
+<footer id="footer"></footer></main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+const el=id=>document.getElementById(id), D=JSON.parse(el('payload').textContent), H=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const modes=[['未通过',x=>!x.ok],['优先修复',x=>x.g<4],['否决项',x=>x.veto],['判分分歧',x=>x.diff],['通过待复核',x=>x.ok],['全部记录',x=>true]]
+let mode=0
+el('bars').innerHTML=D.groups.map(([label,,,,,,n],k)=>'<button class="bar '+(k<4?'risk':'')+'" data-group="'+k+'">'+label+'<span><i style="width:'+n*10+'%"></i></span><b>'+n+'</b></button>').join('')
+el('group').innerHTML+=D.groups.map((a,k)=>'<option value="'+k+'">'+a[0]+'</option>').join('')+'<option value="8">通过待复核</option>'
+function detail(x){
+ const grades=x.details.map(c=>'<div class="grade"><b class="'+(c.ok?'':'urgent')+'">'+c.key+'　'+(c.ok?'通过':'未过')+'　'+H(c.criterion)+'</b><p>程序 '+c.rule+'　模型 '+c.model+'　·　'+H(c.source)+'</p>'+(c.reason?'<p>模型理由　'+H(c.reason)+'</p>':'')+(c.note?'<p class="hint">'+H(c.verdict)+'　'+H(c.note)+'</p>':'')+'</div>').join('')
+ return '<details class="case"><summary><span class="id">'+x.id+' · '+x.r+'</span><span>'+H(x.title)+'</span><span class="badge '+(x.g<4?'orange':'')+'">'+H(x.category)+'</span><small>'+H(x.ok?'原判通过 · '+x.layer:x.fail)+'</small></summary><div class="inspect"><p><b>观察　</b>'+H(x.why)+'</p><p><b>复测　</b>'+H(x.action)+'</p><p class="sub">'+H(x.state)+'</p></div><p><b>用户原话　</b>'+H(x.prompt)+'</p><p><b>预期　</b>'+H(x.target)+'</p><p><b>模拟动作　</b>'+H(x.when)+'</p><details><summary>5 项原判与复核意见</summary>'+grades+'</details><details><summary>可见答复与提问卡</summary><pre>'+H(x.output)+'</pre></details><details><summary>逐步操作节选</summary><pre>'+H(x.events)+'</pre></details><p class="sub">'+H(x.loc)+'　·　证据目录 '+H(x.evidence)+'</p></details>'
+}
+function draw(){
+ const q=el('query').value.toLowerCase().trim(),g=el('group').value
+ el('tabs').innerHTML=modes.map(([name,fn],i)=>'<button data-mode="'+i+'" class="'+(i===mode?'active':'')+'">'+name+' '+D.items.filter(fn).length+'</button>').join('')
+ const rows=D.items.filter(x=>modes[mode][1](x)&&(g===''||x.g===Number(g))&&(!q||[x.id,x.title,x.prompt,x.scene,x.why,x.action,x.output,...x.details.map(c=>c.criterion+' '+c.key)].join(' ').toLowerCase().includes(q)))
+ el('items').innerHTML=rows.map(detail).join('')||'<p>没有匹配记录。</p>'
+ el('count').textContent=rows.length+' 次 · '+new Set(rows.map(x=>x.id)).size+' 题'
+}
+function switchMode(i,g=''){mode=i;el('group').value=g;el('query').value='';draw()}
+el('tabs').onclick=e=>{if(e.target.dataset.mode!==undefined)switchMode(+e.target.dataset.mode)}
+el('bars').onclick=e=>{const b=e.target.closest('button');if(b){switchMode(0,b.dataset.group);el('detail').scrollIntoView()}}
+el('query').oninput=draw;el('reset').onclick=()=>switchMode(0);el('group').onchange=()=>{mode=el('group').value==='8'?4:0;draw()};draw()
+el('checks').innerHTML=D.probes.map(p=>'<details><summary>'+H(p.id)+'</summary><p>'+H(p.reason)+'</p><pre>'+H(JSON.stringify(p.actual))+'</pre><p>'+H(p.meaning)+'</p></details>').join('')
+el('scope').textContent='建议先用去重后的 '+D.size+' 题做专项回归，每题 3 次，共 '+D.size*3+' 次。判据有变化时对两版用相同新口径复算或重跑，再做 100 题全量测试。此计划尚未执行。'
+el('plans').innerHTML=D.plans.map(([p,n,a,b,z,v])=>'<details><summary>'+p+'　·　'+n+'</summary><p>重点题　'+a+'</p><p>对照题　'+b+'</p><p>'+z+'</p><p>'+v+'</p></details>').join('')
+el('footer').textContent='云帆 Work 3.0　/　Promptfoo '+D.eid+'　/　原始结果 SHA-256 '+D.digest
+</script></html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Synora</title>
+  <defs>
+    <linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="52" y1="5" x2="14" y2="32">
+      <stop stop-color="#bd55ff"/>
+      <stop offset=".47" stop-color="#8731fa"/>
+      <stop offset="1" stop-color="#3511bc"/>
+    </linearGradient>
+    <linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="50" y1="33" x2="13" y2="59">
+      <stop stop-color="#2024bf"/>
+      <stop offset=".5" stop-color="#126eff"/>
+      <stop offset="1" stop-color="#05ccef"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="8" y1="19" x2="56" y2="45">
+      <stop stop-color="#b990ff"/>
+      <stop offset=".32" stop-color="#8753ff"/>
+      <stop offset=".66" stop-color="#444dff"/>
+      <stop offset="1" stop-color="#21c8ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#violet)" d="M8 19C16 1 44-4 59 11C50 23 36 12 23 26L10 31Z"/>
+  <path fill="url(#blue)" d="M56 45C48 63 20 68 5 53C14 41 28 52 41 38L54 33Z"/>
+  <path fill="url(#wave)" d="M8 19C8 25 18 26 32 24C50 21 62 30 56 45C56 39 46 38 32 40C14 43 2 34 8 19Z"/>
+</svg>

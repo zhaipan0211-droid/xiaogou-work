@@ -1,0 +1,20 @@
+{
+  "name": "yunfan-work-eval",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "promptfoo": "0.128.0"
+  },
+  "scripts": {
+    "judge:sample": "node v22/judge-sample.mjs",
+    "judge:check": "node suite/judge.mjs",
+    "smoke": "node run.mjs",
+    "check": "node suite/verify.mjs",
+    "full": "node suite/launch.mjs",
+    "start": "node product/server.mjs",
+    "test:workbench": "node --test product/*.test.mjs",
+    "studio": "node studio/server.mjs",
+    "test:studio": "node --test studio/*.test.mjs"
+  }
+}

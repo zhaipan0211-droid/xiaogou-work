@@ -1,0 +1,23 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="a" x1=".2" y1=".1" x2=".9" y2=".9">
+   <stop stop-color="#f8f8ff" stop-opacity="0"/><stop offset=".55" stop-color="#e8e3ff"/><stop offset=".94" stop-color="#c0acff"/><stop offset="1" stop-color="#aa93ff"/>
+  </linearGradient>
+  <linearGradient id="b" x1="0" y1=".4" x2="1" y2=".6">
+   <stop stop-color="#f8faff" stop-opacity="0"/><stop offset=".48" stop-color="#dadbff"/><stop offset="1" stop-color="#aeaafc"/>
+  </linearGradient>
+  <linearGradient id="c" x1=".9" y1="0" x2=".8" y2=".9">
+   <stop stop-color="#baa8ff"/><stop offset=".48" stop-color="#ebe9ff"/><stop offset="1" stop-color="#c9dcff"/>
+  </linearGradient>
+  <linearGradient id="d" x1="0" y1="0" x2="1" y2=".5">
+   <stop stop-color="#bbc6ff"/><stop offset=".35" stop-color="#f9f5ff"/><stop offset="1" stop-color="#d2c2ff" stop-opacity=".2"/>
+  </linearGradient>
+ </defs>
+ <path d="M490 868C804 686 952 118 1215 140V830Z" fill="url(#a)" opacity=".33"/>
+ <path d="M491 864C830 659 915 373 1210 280V860Z" fill="url(#a)" stroke="#fff" stroke-width="1.8" opacity=".67"/>
+ <path d="M562 850C914 732 1108 285 1210 242V810Z" fill="url(#b)" stroke="#fff" stroke-width="2" opacity=".73"/>
+ <path d="M556 876C962 709 1061 409 1210 338V860Z" fill="url(#c)" stroke="#fff" stroke-width="1.4" opacity=".84"/>
+ <path d="M-4 438C208 666 184 762 788 828H-5Z" fill="url(#d)" opacity=".58"/>
+ <path d="M-4 548C185 440 370 931 1205 693V809H-4Z" fill="url(#d)" stroke="white" opacity=".65"/>
+ <path d="M-8 707C390 912 736 626 1210 785V836H-8Z" fill="url(#c)" stroke="#fbfaff" stroke-width="2" opacity=".53"/>
+</svg>

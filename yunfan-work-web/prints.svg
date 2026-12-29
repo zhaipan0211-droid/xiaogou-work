@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="142" viewBox="0 0 960 142">
+<defs>
+<pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#21221e" stroke-width="2" d="M1 0V5"/></pattern>
+<filter id="grain"><feTurbulence baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="#c2cbff" d="M0 0h240v142H0z"/>
+<path fill="#ffcdab" d="M240 0h240v142H240z"/>
+<path fill="#b4e6ce" d="M480 0h240v142H480z"/>
+<path fill="#fae98e" d="M720 0h240v142H720z"/>
+<g stroke="#20201e" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="#fffef5">
+<circle cx="99" cy="71" r="49" fill="#8798ff" stroke="none"/>
+<path d="M-5 127Q71 94 48 80T31 105Q40 125 110 87" stroke-dasharray="5 6" fill="none" stroke-width="1.6"/>
+<path d="M58 55L188 25 126 122 108 86 83 103 88 71Z"/>
+<path fill="#20201e" d="M83 103L88 71 188 25 105 81Z"/>
+<path fill="#afbaff" d="M83 103L105 81 110 88Z"/>
+<path d="M105 81L188 25M106 81L126 122"/>
+<path d="M166 94h14m-7-7v14M57 28h10m-5-5v10"/>
+<g transform="translate(355 72) rotate(-13)">
+<path d="M-36-48H35V53L23 44 11 53 0 44 -12 53 -24 44 -36 53Z" fill="#20201e" transform="translate(6 4)"/>
+<path d="M-36-48H35V53L23 44 11 53 0 44 -12 53 -24 44 -36 53Z"/>
+<path d="M-45-48H44" stroke-width="7"/>
+<path d="M-23-31H6M-23-21H-6M-23-6H-5M14-6H22M-23 4H-5M14 4H22M-23 19H23" stroke-dasharray="40"/>
+</g>
+<circle cx="397" cy="91" r="26" fill="#20201e"/><circle cx="393" cy="88" r="26" fill="#ff8852"/>
+<path d="M382 76L393 89 404 76M393 89V103M383 89H403M383 96H403M284 60h10m-5-5v10M409 36l7-9m0 17 12-4" stroke-width="3"/>
+<g transform="translate(600 73) rotate(8)">
+<path d="M-61-30Q-38-39 0-19Q38-39 61-30V42Q36 34 0 50Q-36 34-61 42Z" fill="#20201e"/>
+<path d="M-54-40Q-26-43 0-24Q26-43 54-40V31Q24 29 0 44Q-24 29-54 31Z"/>
+<path d="M0-24V44M-42-24Q-27-25-13-14M-42-13Q-27-14-13-3M-42-2Q-27-3-13 8M-42 9Q-27 8-13 19M11 17Q28 8 42 10" fill="none"/>
+<path d="M17-42L34-49V-4L26-9 17 3Z" fill="#37bd90"/>
+</g>
+<path d="M520 52H530M525 47V57M670 83H687M678 75V91"/>
+<g transform="translate(840 71) rotate(-8)">
+<rect x="-56" y="-39" width="122" height="86" rx="6" fill="#20201e"/>
+<rect x="-61" y="-45" width="122" height="86" rx="6"/>
+<path d="M-61-29H61M-51-37h1m6 0h1m6 0h1"/>
+<path d="M-44 25V6H-27V25Z" fill="url(#lines)"/>
+<path d="M-12 25V-6H5V25Z" fill="#20201e"/>
+<path d="M20 25V-17H37V25Z" fill="#ffd731"/>
+<path d="M-50 25H46"/>
+</g>
+<path fill="#20201e" d="M890 14Q894 31 908 34Q893 36 890 54Q887 37 872 34Q887 31 890 14Z"/>
+</g>
+<rect width="960" height="142" filter="url(#grain)" opacity=".15" style="mix-blend-mode:multiply"/>
+</svg>

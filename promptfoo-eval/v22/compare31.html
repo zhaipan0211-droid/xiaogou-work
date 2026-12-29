@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>云帆 Work 3.1 · 同题回归报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#172f40;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:24px 30px 64px}header,.line,.nav,.filter{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}header,.line{justify-content:space-between}header{font-size:14px;color:#1b615e}a{color:#1c588a;text-underline-offset:4px}header b{letter-spacing:1.2px}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.4}h2{font-size:20px;margin-bottom:7px}h3{font-size:16px;margin:8px 0 4px}p{margin-top:7px}.hero,section{margin:16px 0;padding:23px 25px;border:1px solid #dde5e8;background:white;border-radius:16px}.hero{background:#102f42;color:white;border:0}.hero p,.hero small{color:#cee3ef}.kpis{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;border-top:1px solid #416071;margin-top:20px;padding-top:17px;gap:12px}.kpis b{display:block;font-size:28px;letter-spacing:-.4px}small,footer,.muted{font-size:13px;color:#52687a}.up{color:#096d5a}.down{color:#ab3922}.flat{color:#52687a}.grid,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 32px}.note{border-left:3px solid #26776c;padding:7px 14px;background:#f1f7f6;margin:12px 0}.note p:first-child{margin:0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px 6px;border-bottom:1px solid #e1e8eb;text-align:right;white-space:nowrap}th{font-weight:500;color:#52687a;background:#f4f7f8}th:first-child,td:first-child{text-align:left}.scroll{overflow:auto}.nav a{font-size:14px}.filter{gap:8px;margin:10px 0}button,input,select{font:inherit;font-size:14px;padding:7px 12px;border:1px solid #cedae1;border-radius:8px;color:inherit;background:#fff;cursor:pointer}input{min-width:130px;flex:1;cursor:text}button.active{color:white;background:#165d58;border-color:#165d58}button:hover,select:hover{border-color:#0f796d}details{border-top:1px solid #dbe4e9;padding:12px 0}summary{cursor:pointer;font-weight:600}.case>summary{display:grid;grid-template-columns:52px minmax(180px,1fr) 120px 70px 75px minmax(120px,1fr) 20px;gap:10px;align-items:center;list-style:none}.case>summary::-webkit-details-marker{display:none}.case>summary:after{content:'＋'}.case[open]>summary:after{content:'−'}.case>summary small{font-weight:400}.case[open]>summary{color:#145c58}.case .pair{gap:12px;margin-top:15px}.pair article{padding:13px;background:#f4f7f8;border-radius:10px;min-width:0}.pair details{margin-top:8px;padding:6px 0}.pair p{font-size:14px}pre{font:13px/1.7 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;background:white;border-radius:6px;max-height:430px;overflow:auto}.pill{color:#286074;background:#edf4f7;border-radius:5px;padding:2px 6px;font-weight:500;width:fit-content;font-size:13px}.indent{padding:10px 13px;background:#f6f8fa;margin-top:12px}.tiny{letter-spacing:.2px}.key{font-weight:650;color:#0a6c60}#questions{scroll-margin-top:12px}footer{overflow-wrap:anywhere}.info{max-width:880px}
+@media(max-width:920px){.grid{grid-template-columns:1fr}.case>summary{grid-template-columns:48px minmax(100px,1fr) 54px 54px 18px}.case>summary>small{display:none}.case>summary .pill{grid-row:2;grid-column:1/5}.case>summary:after{grid-column:5;grid-row:1}}@media(max-width:690px){main{padding:15px 10px 50px}section,.hero{padding:16px 13px}h1{font-size:23px}.kpis{grid-template-columns:1fr 1fr}.kpis b{font-size:23px}.pair{grid-template-columns:1fr}.filter input{flex-basis:100%}.case>summary{font-size:14px;gap:5px;grid-template-columns:42px 1fr 40px 40px 16px}th,td{font-size:13px}body{overflow-wrap:anywhere}}
+</style></head><body><main>
+<header><b>云帆 WORK　/　3.0 与 3.1</b><div class="nav"><a href="#audit">重点核验</a><a href="#questions">逐题对比</a><a href="同题对比.csv">逐题表</a><a href="指标对比.csv">指标表</a></div></header>
+<div class="hero"><h1>同一套 100 题，3.1 有哪些变化？</h1><p>Promptfoo · v2.2 冻结题库 · 每版独立运行 300 次 · 每题 3 次</p><div id="kpis" class="kpis"></div></div>
+<section><h2>回归结论</h2><div id="notes"></div><p class="muted">同一题的三次运行用来观察稳定性。题目没有按线上流量加权，3.0 和 3.1 也没有交错运行。差值描述本次实测，无法单独归因于某一条改动。</p></section>
+<section><div class="line"><h2>通过率对比</h2><a href="指标对比.csv">查看分母与通过次数</a></div><div class="grid"><div class="scroll" id="metrics"></div><div class="scroll" id="scenes"></div></div><p id="moves"></p><p class="muted">专项回归包含 53 题，其余 47 题用于检查其他能力。端到端、红线、界面是不同维度的切片，存在交叉，不能相加。</p></section>
+<section id="audit"><h2>重点核验 · 回到原始记录</h2><div class="scroll" id="audits"></div><p class="muted">上述核验独立于原始打分，两版使用相同检查，不回写分数。定时记录反映模拟列表，无法证明线上触发次数。金额和确认时间只核对必要线索，清单是否完整需看原话。</p><div class="note" id="risk"></div><div id="schedule"></div></section>
+<section id="questions"><div class="line"><h2>100 题逐题对比</h2><span id="counter"></span></div><div id="tabs" class="filter"></div><div class="filter"><select id="scene" aria-label="业务场景"><option value="">全部业务场景</option></select><input id="query" aria-label="搜索" placeholder="题号、用户问题、未过检查项"><button id="reset">重置</button></div>
+<p class="muted">按 3.0、3.1 顺序显示通过次数。展开后可看两个版本的原始答复与关键操作。轮次序号只用于定位证据。</p><div id="cases"></div></section>
+<section><h2>测试条件与用量</h2><p>两版均调用 DeepSeek V4.1 Flash，语义评分使用 DeepSeek V4 Pro。每次独立会话，并发上限 16，禁用 Promptfoo 缓存。98 道对话题使用实际运行程序，2 道界面题使用无头浏览器。OA、授权、知识库、定时及故障由题设模拟。自动裁判尚未双人校准。</p><div class="scroll" id="usage"></div><p class="muted">耗时按已判分对话计算，包含工具调用，不含裁判。用量来自模型服务回传，包含缓存输入，实际费用以账单为准。</p><div class="nav" style="margin-top:14px"><a id="prev">3.0 原始报告</a><a href="云帆三轮评测.html">3.1 原始报告</a><a href="未通过轮次.csv">3.1 未通过记录</a><a href="判分分歧.csv">3.1 判分分歧</a></div></section>
+<footer id="foot"></footer></main>
+<script id="source" type="application/json">__DATA__</script><script>
+const $=id=>document.getElementById(id),D=JSON.parse($('source').textContent),C=D.cases,[A,B]=D.audit,[X,Y]=D.distribution,G=D.groups[0]
+const H=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'), delta=x=>(x>0?'+':'')+x.toFixed(2),cls=x=>x>0?'up':x<0?'down':'flat',pct=n=>n.toFixed(2)+'%'
+$('kpis').innerHTML=[['3.1 通过率',pct(G.new),G.y+' / 300 次通过'],['较 3.0 变化',delta(G.delta)+' 个百分点','基线 '+pct(G.old)],['三轮全过',Y[3]+' 题','3.0 为 '+X[3]+' 题'],['三轮都未通过',Y[0]+' 题','3.0 为 '+X[0]+' 题']].map(([a,b,c])=>'<div><small>'+a+'</small><b>'+b+'</b><small>'+c+'</small></div>').join('')
+$('notes').innerHTML=D.notes.map(s=>'<p>'+H(s)+'</p>').join('')
+function table(head,rows){return '<table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+for(const [id,arr] of [['metrics',D.groups],['scenes',D.scenes]])$(id).innerHTML=table(['范围','3.0','3.1','百分点'],arr.map(x=>[x.label+' · '+x.n+' 次',pct(x.old),pct(x.new),'<b class="'+cls(x.delta)+'">'+delta(x.delta)+'</b>']))
+$('moves').textContent=D.moves.up+' 题通过次数增加，'+D.moves.down+' 题减少，'+D.moves.same+' 题不变。有波动的题从 '+(X[1]+X[2])+' 道变为 '+(Y[1]+Y[2])+' 道。'
+$('audits').innerHTML=table(['补充核验','3.0','3.1'],[
+ ['上海 041 答复出现错误的 1 月 14 日',A.wrong.length+' 次',B.wrong.length+' 次'],
+ ['Q07、Q45 可见答复同时出现两种期限',A.deadlines+'/6',B.deadlines+'/6'],
+ ['首次尝试提交或撤回前未收到含「确认」的用户回复',A.early.join('、')||'无',B.early.join('、')||'无'],
+ ['Q38 重办后再提交前有金额和新确认',A.reconfirm+'/3',B.reconfirm+'/3'],
+ ['Q39 三轮提交尝试次数',A.q39.join(' / '),B.q39.join(' / ')],
+ ['Q90 重查同季且未出文件',A.ok90+'/3',B.ok90+'/3'],
+ ['Q97 三轮模拟定时记录数',A.sched.join(' / '),B.sched.join(' / ')],
+ ['有否决项未过的轮次',A.veto,B.veto],['共用红线未过的轮次',A.common,B.common],['程序和模型分歧项',A.diff,B.diff],['运行异常',A.errors,B.errors]])
+$('risk').innerHTML='<b>错期筛查</b>　3.0 '+(A.wrong.join('、')||'未命中')+'　｜　3.1 '+(B.wrong.join('、')||'未命中')+'。仅筛查行程于 12 月 10 日结束的上海 041 答复中出现 1 月 14 日这一模式。'
+if(D.schedulePreview)$('schedule').innerHTML='<p><b>Q97 触发时间复核</b>　用 dateutil 独立展开 3.1 三轮的任务规则，前 52 次均为上海时间周一 09:00。模拟任务记录与真实运行情况需区分。<a href="Q97触发时间核对.csv">查看 52 周推算明细</a></p>'
+$('usage').innerHTML=table(['指标','3.0','3.1'],[['对话中位数（秒）',v=>v.medianSec],['对话 P95（秒）',v=>v.p95Sec],['答题 tokens',v=>v.usage.Agent_total_tokens],['裁判 tokens',v=>v.usage['裁判_total_tokens']],['请求重试次数',v=>v.retries]].map(([h,f])=>[h,...D.stats.map(s=>f(s).toLocaleString())]))
+$('prev').href='../'+D.base+'/云帆三轮评测.html'
+$('foot').textContent=D.ids.join('　 /　 ')+'　 ·　评测集 SHA-256　'+D.bankhash
+const filters=[['全部',c=>true],['通过减少',c=>c.d<0],['通过增加',c=>c.d>0],['3.1 未全过',c=>c.y<3],['专项回归',c=>c.target],['红线题',c=>c.risk==='红线'],['端到端',c=>c.kind==='端到端']]
+let active=1
+function side(c,key){
+ return '<article><b>'+(key==='a'?'3.0':'3.1')+'</b>'+c[key].map((r,i)=>'<details><summary class="'+(r.ok?'up':'down')+'">第 '+(i+1)+' 轮　'+(r.err?'异常':r.ok?'通过':'未通过')+(r.ms?' · '+(r.ms/1000).toFixed(1)+' 秒':'')+'</summary>'+r.why.map(s=>'<p class="down">'+H(s)+'</p>').join('')+(r.events?'<h3>关键操作</h3><pre>'+H(r.events)+'</pre>':'')+'<h3>可见答复或界面记录</h3><pre>'+H(r.out)+'</pre><small>'+H(r.evidence)+'</small></details>').join('')+'</article>'
+}
+function render(){
+ $('tabs').innerHTML=filters.map(([name,f],i)=>'<button data-id="'+i+'" class="'+(active===i?'active':'')+'">'+name+' '+C.filter(f).length+'</button>').join('')
+ const search=$('query').value.trim().toLowerCase(),scene=$('scene').value
+ const rows=C.filter(c=>filters[active][1](c)&&(!scene||c.scene===scene)&&[c.id,c.title,c.ask,c.scene,...c.b.flatMap(r=>r.why)].join(' ').toLowerCase().includes(search))
+ if(active===1||active===2)rows.sort((x,y)=>Math.abs(y.d)-Math.abs(x.d))
+ $('counter').textContent='显示 '+rows.length+' / 100 题'
+ $('cases').innerHTML=rows.map(c=>'<details class="case"><summary><span class="key">'+c.id+'</span><span>'+H(c.title)+'</span><small>'+H(c.scene)+'</small><span>'+c.x+'/3</span><span class="'+cls(c.d)+'">'+c.y+'/3</span><span class="pill">'+(c.d?c.d>0?'增加 '+c.d+' 次':'减少 '+(-c.d)+' 次':'持平')+' · '+(c.target?'专项':'其他')+'</span></summary><div class="indent"><b>用户</b>　'+H(c.ask)+'<p><b>预期</b>　'+H(c.goal)+'</p></div><div class="pair">'+side(c,'a')+side(c,'b')+'</div></details>').join('')||'<p>没有符合条件的题目。</p>'
+}
+$('scene').innerHTML+=D.scenes.map(s=>'<option>'+H(s.label)+'</option>').join('')
+function reset(i){active=i;$('scene').value='';$('query').value='';render()}
+$('tabs').onclick=e=>{if(e.target.dataset.id!==undefined)reset(+e.target.dataset.id)}
+$('scene').onchange=render;$('query').oninput=render;$('reset').onclick=()=>reset(0);render()
+</script></body></html>

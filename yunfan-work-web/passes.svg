@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 240">
+<defs>
+ <linearGradient id="dark" x2="0.8" y2="0.7"><stop stop-color="#3d4148"/><stop offset="1" stop-color="#17191f"/></linearGradient>
+ <linearGradient id="pine" x2=".82" y2=".8"><stop stop-color="#8ea798"/><stop offset="1" stop-color="#426451"/></linearGradient>
+ <linearGradient id="frost" x2=".88" y2=".6"><stop stop-color="#ffffff" stop-opacity=".81"/><stop offset=".65" stop-color="#f9fdfb" stop-opacity=".37"/><stop offset="1" stop-color="#9db1a7" stop-opacity=".46"/></linearGradient>
+ <filter id="soft" x="-40%" y="-60%" width="180%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+ <path id="ticket" d="M10 0H240Q250 0 250 10V56a8 8 0 0 0 0 16V118Q250 128 240 128H10Q0 128 0 118V72a8 8 0 0 0 0-16V10Q0 0 10 0Z"/>
+ <g id="print" font-family="Arial,sans-serif" fill="currentColor">
+   <text x="17" y="24" font-size="12" font-weight="bold" letter-spacing="1.4">YUNFAN</text>
+   <text x="234" y="24" text-anchor="end" font-size="9" letter-spacing="2">WORK</text>
+   <path d="M10 64H240" stroke="currentColor" opacity=".55" stroke-dasharray="5 5"/>
+   <text x="17" y="92" font-size="9" letter-spacing="2">BOARDING PASS</text>
+   <text x="17" y="113" font-size="12" letter-spacing="3">YF 0626</text>
+   <path d="M161 83v29m4-29v29m2-29v29m7-29v29m4-29v29m6-29v29m4-29v29m5-29v29m7-29v29m9-29v29m7-29v29m4-29v29m7-29v29m5-29v29" stroke="currentColor" stroke-width="2.4"/>
+   <path d="M170 83v29m12-29v29m13-29v29m8-29v29m3-29v29m6-29v29m5-29v29m6-29v29m7-29v29" stroke="currentColor"/>
+ </g>
+ <g id="lower"><use xlink:href="#ticket" fill="#19231c" opacity=".24" transform="translate(9 10)" filter="url(#soft)"/><use xlink:href="#ticket"/><use xlink:href="#print" color="white" opacity=".94"/></g>
+</defs>
+<g transform="matrix(.735 .395 -.735 .395 105 83)"><use xlink:href="#lower" fill="url(#dark)"/></g>
+<g transform="matrix(.735 .395 -.735 .395 105 47)"><use xlink:href="#lower" fill="url(#pine)"/></g>
+<g transform="matrix(.735 .395 -.735 .395 105 11)">
+ <use xlink:href="#ticket" fill="#9fb1a6" opacity=".92" filter="url(#soft)"/>
+ <use xlink:href="#ticket" fill="url(#frost)" stroke="white" stroke-width="1.5"/>
+ <use xlink:href="#print" color="#234737"/>
+ <path fill="#234737" d="M117 48l-11-9h5l11 5 13-3-14-14 6-1 20 12 15-3q12 0 4 5l-17 5-11 14-6 1 5-13-15 3Z"/>
+</g></svg>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ff">
+<title>Synora · 工作台</title>
+<link rel="icon" type="image/svg+xml" href="synora.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="entry">
+  <header class="entry-bar">
+    <div class="entry-brand"><img src="synora.svg" width="36" height="36" alt="">Synora</div>
+  </header>
+  <section class="intro" id="home">
+        <div class="aura" aria-hidden="true">
+          <div class="robot-head">
+            <img src="synora-robot.png" width="1024" height="768" alt="">
+            <span class="robot-eye"></span>
+            <span class="robot-eye"></span>
+          </div>
+        </div>
+    <h1>欢迎使用 <span>Synora</span></h1>
+    <p>在同一个对话里查进度、查制度、办理申请。</p>
+    <div id="address">
+      <label for="workspace-url">工作台地址</label>
+      <div class="address-line">
+        <input id="workspace-url" value="http://127.0.0.1:3093/" readonly>
+        <button class="enter blue" type="button">复制地址</button>
+      </div>
+      <small id="entry-note" role="status">在已登录的 Mac 上，将地址粘贴到浏览器地址栏并回车。</small>
+    </div>
+    <details><summary>首次使用或无法连接？</summary>
+      <p>在 Mac 的项目文件夹内双击「启动云帆Work-3.1.command」。浏览器会自动打开已登录的工作台。使用期间请保留终端窗口。</p>
+    </details>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

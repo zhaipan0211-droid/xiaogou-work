@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 235">
+    <defs>
+      <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#96caff" stop-opacity=".65"/><stop offset="1" stop-color="#d7edff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="ice" x2=".32" y2="1"><stop stop-color="#248bff"/><stop offset=".58" stop-color="#6ec8ff"/><stop offset="1" stop-color="#f6fdff"/></linearGradient>
+      <linearGradient id="h" x2=".2" y2="1"><stop stop-color="#1c64fa"/><stop offset=".55" stop-color="#57baff"/><stop offset="1" stop-color="#d1f1ff"/></linearGradient>
+      <linearGradient id="fin"><stop stop-color="#eaf7ff"/><stop offset="1" stop-color="#58acff"/></linearGradient>
+      <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".25" stop-color="white"/><stop offset=".75" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+      <mask id="edge"><rect width="1100" height="235" fill="url(#fade)"/></mask>
+      <filter id="blur" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+      <g id="boat" stroke="white" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M459 144L555 27 532 166Z" fill="url(#fin)"/>
+        <path d="M555 27L532 166 508 159Z" fill="url(#ice)"/>
+        <path d="M535 165L569 4 648 124Z" fill="url(#ice)" stroke="#7cb9ff"/>
+        <path d="M569 5L545 162 535 165Z" fill="#2d8bff"/>
+        <path d="M569 4L648 124 548 152 635 122Z" fill="#c5eaff"/>
+        <path d="M407 142L532 174 660 124 616 190 447 190Z" fill="url(#h)"/>
+        <path d="M447 190L660 124 616 190Z" fill="url(#h)"/>
+        <path d="M407 142L527 155 532 174Z" fill="#69c2ff"/>
+        <path d="M533 174L537 161 660 124Z" fill="#44a6ff"/>
+      </g>
+    </defs>
+    <g mask="url(#edge)">
+      <path d="M0 190Q190 40 381 146T746 136T1100 170V235H0Z" fill="url(#sea)" opacity=".7" stroke="white"/>
+      <path d="M0 180C244 31 273 207 543 188S841 35 1100 166V235H0Z" fill="url(#sea)" stroke="white" stroke-width="2"/>
+      <path d="M0 145Q135 87 328 145T710 159T1100 161V235H0Z" fill="url(#sea)" opacity=".55" stroke="white" stroke-width="1.6"/>
+      <ellipse cx="555" cy="192" rx="231" ry="12" fill="#489cff" opacity=".48" filter="url(#blur)"/>
+      <use href="#boat" transform="translate(0 243) scale(1 -.27)" opacity=".16"/>
+      <use href="#boat"/>
+      <path d="M278 198Q465 172 678 194T878 178" fill="none" stroke="#fff" opacity=".77"/>
+    </g></svg>

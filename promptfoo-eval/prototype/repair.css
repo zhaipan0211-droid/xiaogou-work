@@ -1,0 +1,557 @@
+[hidden] {
+  display: none !important;
+}
+form label > input:is([type="checkbox"], [type="radio"]) {
+  display: inline-block;
+  width: 17px !important;
+  height: 17px;
+  flex: none;
+  margin: 0 5px 0 0;
+  vertical-align: middle;
+}
+form label.agentPick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#cfg .agentPick:has(:checked) {
+  background: #f0efff;
+  box-shadow: inset 0 0 0 1px #aaa6ff;
+  color: #362caa;
+}
+#cfg .trio {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+#cfg .pair {
+  grid-template-columns: 1fr;
+}
+#cfg input,
+#cfg select {
+  accent-color: #5347ed;
+}
+#cfg small {
+  font-size: 12px;
+}
+#cfg label:has(> #consent) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#estimate {
+  display: grid;
+  gap: 4px;
+}
+#estimate .note {
+  margin: 3px 0 7px;
+}
+#saveConflict {
+  margin: auto;
+  border-radius: 18px;
+  padding: 26px;
+  width: min(94vw, 480px);
+  height: auto;
+}
+#saveConflict p {
+  margin: 13px 0;
+}
+#recovery,
+.scopeNote,
+.queueGroup,
+.ruleTrace,
+.failBrief {
+  border: 1px solid #e2e2f5;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: white;
+  margin: 0 0 15px;
+}
+#recovery {
+  background: #fff7e6;
+  border-color: #f3c887;
+  margin: 12px;
+}
+.scopeNote,
+.ruleTrace > div,
+.pastRef {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+.scopeNote {
+  padding: 9px 16px;
+  color: #49467f;
+  font-size: 13px;
+  background: #f5f4ff;
+}
+.ruleTrace > div {
+  padding: 8px 0;
+  border-bottom: 1px solid #ebecf4;
+}
+.ruleTrace > div:last-child {
+  border-bottom: 0;
+}
+.ruleTrace summary {
+  font-weight: 600;
+}
+.pastRef {
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+.queueGroup h3 {
+  overflow-wrap: anywhere;
+}
+.failBrief {
+  margin-top: 14px;
+  background: #fff6ee;
+  border-color: #ffe7d5;
+  color: #873811;
+}
+.failBrief p {
+  color: #68371e;
+}
+.failBrief summary {
+  font-size: 13px;
+}
+.caseCore,
+.caseRules {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+#inlineEdit {
+  margin: 14px 0;
+  padding: 18px;
+  border-radius: 16px;
+  background: #f6f7fd;
+}
+#inlineEdit .caseCore {
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #dfe2f4;
+  border-radius: 12px;
+}
+#inlineEdit #ruleList {
+  min-width: 0;
+}
+#inlineEdit input,
+#inlineEdit select,
+#inlineEdit textarea {
+  min-width: 0;
+}
+#inlineEdit .criterionEdit {
+  background: #fff;
+}
+#inlineEdit .criterionEdit:first-child {
+  margin-top: 0;
+}
+@media (min-width: 1050px) {
+  #inlineEdit {
+    grid-template-columns: minmax(270px, 0.8fr) minmax(430px, 1.4fr);
+    align-items: start;
+  }
+  #inlineEdit .caseCore {
+    position: sticky;
+    top: 15px;
+    max-height: calc(100dvh - 115px);
+    overflow-y: auto;
+  }
+}
+.crossCompare {
+  display: block;
+  margin: 13px 0 8px;
+  color: #575774;
+  font-size: 13px;
+}
+.crossCompare input {
+  vertical-align: middle;
+  accent-color: #5447eb;
+}
+.paperScore {
+  display: none;
+}
+.reportHero {
+  background: linear-gradient(115deg, #1d2253, #393484);
+}
+.reportHero em {
+  color: #bbf4e8;
+}
+button.primary {
+  background: #5145e8;
+}
+button.primary:not(:disabled):hover {
+  background: #3a31c5;
+}
+#desk:not(:has(.dashboard)) {
+  --green: #453fbd;
+}
+.stackMap {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  height: auto !important;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+}
+.mapStage.stackMap > svg {
+  display: none;
+}
+.stackMap .mapBox {
+  position: relative;
+  inset: auto !important;
+  height: auto !important;
+  width: min(100%, 520px) !important;
+  padding: 10px 14px;
+  gap: 10px;
+  flex-direction: row;
+  text-align: left;
+  justify-content: space-between;
+}
+.stackMap .mapBox strong,
+.stackMap .mapBox small {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+.stackMap .mapBox span,
+.stackMap .mapBox small {
+  flex: none;
+}
+.stackMap .mapScene {
+  background: #e8eaff;
+  margin-top: 9px;
+}
+.stackMap .mapBox.mapBranch {
+  width: min(90%, 470px) !important;
+  margin-left: 8%;
+  font-size: 13px;
+  border-left: 3px solid #b594e6;
+}
+.stackMap .doneEnd {
+  order: 2;
+}
+.stackMap .mapTask:before {
+  content: "↓";
+  color: #6056de;
+}
+.stackMap .mapTask strong {
+  flex: 1;
+}
+.mapViewport:has(.stackMap) {
+  max-height: none;
+  overflow: visible;
+}
+@media screen and (max-width: 760px) {
+  .reportCards,
+  .reportCards table,
+  .reportCards tbody,
+  .reportCards tr,
+  .reportCards td {
+    display: block;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .reportCards thead {
+    display: none;
+  }
+  .reportCards tr {
+    margin: 10px 0;
+    border: 1px solid #e7e7f2;
+    border-radius: 12px;
+    padding: 10px;
+  }
+  .reportCards td {
+    padding: 8px 4px;
+    border: 0;
+    min-height: 0;
+  }
+  .reportCards td:first-child {
+    font-weight: 650;
+    background: #f6f6fb;
+    padding: 9px;
+    border-radius: 8px;
+  }
+  .reportCards td:not(:first-child):before {
+    content: attr(data-column);
+    display: block;
+    color: #555c7a;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .reportCards td button.compareCell {
+    min-width: 0;
+    width: 100%;
+  }
+  .pathRail {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 3px;
+    padding: 10px 4px;
+  }
+  .pathRail div {
+    white-space: normal;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .pathRail div:not(:last-child):after {
+    display: none;
+  }
+  .stackMap {
+    padding: 9px;
+  }
+  .stackMap .mapBox {
+    padding: 10px;
+    gap: 6px;
+  }
+  #inlineEdit {
+    padding: 6px;
+  }
+  #inlineEdit .caseCore {
+    padding: 10px;
+  }
+  .ruleTrace {
+    padding: 12px;
+  }
+}
+@media screen and (max-width: 600px) {
+  aside {
+    gap: 3px;
+    padding-block: 6px;
+  }
+  nav {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  nav button {
+    width: auto;
+    padding: 6px 11px;
+    min-height: 32px;
+  }
+  aside button.on {
+    box-shadow: none;
+  }
+  header .line button {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  #inlineEdit .caseCore label {
+    font-size: 13px;
+  }
+}
+@media print {
+  .versionChoices,
+  .crossCompare,
+  .comparePanel button.compareCell,
+  .comparePanel select,
+  #reportSearch,
+  .comparePanel .barTrack,
+  .comparePanel .versionRow > span,
+  .comparePanel details > summary {
+    display: none !important;
+  }
+  .paperScore {
+    display: block !important;
+    font-size: 10px;
+    color: #212542;
+    font-weight: bold;
+  }
+  .comparePanel table {
+    width: 100%;
+    table-layout: fixed;
+    min-width: 0;
+  }
+  .comparePanel th,
+  .comparePanel td,
+  .comparePanel th small {
+    white-space: normal !important;
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
+    font-size: 10px;
+  }
+  .comparePanel .versionRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    break-inside: avoid;
+  }
+  .comparePanel .scroll {
+    overflow: visible;
+  }
+  .comparePanel details {
+    display: block;
+  }
+  .comparePanel details::details-content {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+  .reportHero {
+    break-inside: avoid;
+  }
+}
+
+aside nav button.on[data-a="nav"]:not(:disabled):hover,
+aside nav button.on:focus-visible {
+  background: linear-gradient(115deg, #5145ed, #4134d8);
+  color: white;
+}
+@media print {
+  .reportPage [data-a="revise"],
+  .reportPage [data-a="exportRows"],
+  #resultRows tr > *:last-child {
+    display: none !important;
+  }
+}
+
+.mapBox.mapScene {
+  gap: 1px;
+}
+.mapScene strong {
+  white-space: normal;
+  line-height: 1.13;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.dashRecent {
+  height: auto;
+  min-height: 62px;
+}
+.dashRecent > div button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.runTabs {
+  margin: 0 0 16px;
+}
+.moreResults,
+.resultHint {
+  display: none;
+}
+@media screen and (max-width: 760px) {
+  #resultRows.shortResults .moreResult {
+    display: none;
+  }
+  #resultRows.shortResults .resultHint {
+    display: block;
+    margin: 8px 0;
+    color: #555c7a;
+  }
+  #resultRows .moreResults {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .reportCards td:not(:first-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 8px;
+    align-items: center;
+    padding: 5px 4px;
+    overflow-wrap: anywhere;
+  }
+  .compactRows,
+  .compactRows :is(table, tbody, thead, tr, th, td) {
+    display: block;
+    min-width: 0 !important;
+    max-width: 100%;
+    width: 100% !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .compactRows thead,
+  .bankRows th:not(:first-child) {
+    display: none;
+  }
+  .compactRows.bankRows thead {
+    display: block;
+  }
+  .compactRows.bankRows th:first-child {
+    padding: 8px 12px;
+  }
+  .compactRows.bankRows th:first-child:after {
+    content: " 全选本页";
+  }
+  .compactRows tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border: 1px solid #e6e7f0;
+    border-radius: 12px;
+    padding: 12px;
+    gap: 8px 10px;
+    margin: 10px 0;
+    align-items: center;
+  }
+  .compactRows tbody tr td {
+    padding: 0;
+    border: 0;
+  }
+  .compactRows td button,
+  .compactRows .cellTitle {
+    min-width: 0 !important;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .compactRows td:first-child,
+  .compactRows td:last-child,
+  .reviewRows td:nth-child(4),
+  .historyRows td:nth-child(2) {
+    grid-column: 1/-1;
+  }
+  .compactRows td:first-child {
+    font-weight: 650;
+  }
+  .historyRows td:nth-child(5) {
+    grid-row: 3;
+    grid-column: 2;
+  }
+  .historyRows td:nth-child(4) {
+    grid-column: 1/-1;
+  }
+  .compactRows:not(.bankRows) td:not(:first-child, :last-child, :empty):before {
+    content: attr(data-column) " ";
+    color: #656c87;
+    font-size: 12px;
+  }
+  .compactRows.bankRows tbody tr {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    gap: 5px 8px;
+  }
+  .compactRows.bankRows td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .bankRows td:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .bankRows td:nth-child(3) {
+    grid-column: 2/-1;
+    grid-row: 2;
+  }
+  .compactRows.bankRows td:nth-child(4) {
+    grid-column: 2/-1;
+    grid-row: 3;
+  }
+  .compactRows.bankRows td:nth-child(5) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

@@ -84,3 +84,7 @@ Yunfan-Work-*/运行版/home/profiles/*/*
 **/home/profiles/*/node_modules
 # Standalone prototype bundles contain local replay results.
 /promptfoo-eval/*评测工作台-交互原型.html
+
+# Personal workshop notes and local exercises
+/PROGRESS.md
+/workshop-local/

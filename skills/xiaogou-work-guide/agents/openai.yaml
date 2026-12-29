@@ -1,0 +1,4 @@
+interface:
+  display_name: "小狗 Work 办公助手实训"
+  short_description: "从一次出差预算开始，用四个分支练习授权判断、设计评测与验证修改"
+  default_prompt: "用 $xiaogou-work-guide 带我从第一道出差预算题开始，先用离线示例，每步完成后等我说继续。"

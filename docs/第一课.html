@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:">
+<title>第一课 · 小狗 Work</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242239;background:#f6f7fc;font:16px/1.6 system-ui,"PingFang SC",sans-serif}main,header{max-width:1100px;margin:auto;padding:0 32px}header,.row,.logo{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:80px;border-bottom:1px solid #e1e2ef}.logo{font-size:20px;letter-spacing:-.3px}.logo img{width:34px}.status{font-size:13px;font-weight:600;color:#157164}.status:before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;background:#169780;border-radius:50%}main{padding-top:32px;padding-bottom:44px}.label{font-weight:700;color:#5a44cb;font-size:13px;letter-spacing:1.3px}h1{font-size:clamp(25px,3.8vw,38px);letter-spacing:-1px;margin:4px 0 2px}h2{font-size:19px;margin:0 0 16px}p{margin:0}small,.muted{color:#62627c}button,summary{font:inherit;cursor:pointer}button{background:white;border:1px solid #dddeec;color:inherit;border-radius:12px;transition:background .15s}button:hover{border-color:#6858df}button:focus-visible,summary:focus-visible{outline:3px solid #9777ff;outline-offset:3px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0 18px}nav button{padding:13px;font-size:15px;font-weight:600}nav span{font-size:13px;margin-right:10px;opacity:.8}nav [aria-pressed=true],#next{background:#5542c5;border-color:#5542c5;color:#fff}.panes{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;align-items:start}article,aside{border-radius:18px;border:1px solid #e4e3ef;background:white;padding:26px;box-shadow:0 4px 14px #44339306}blockquote{padding:15px 19px;margin:0 0 22px;background:#f1efff;color:#3b327b;border-left:3px solid #7765eb;border-radius:0 10px 10px 0;line-height:1.85}#answers button{text-align:left;padding:13px;display:flex;align-items:center;width:100%;margin-top:10px;gap:12px;font-size:15px}#answers b{display:grid;place-items:center;min-width:28px;height:28px;background:#f0f1f8;border-radius:7px;font-size:14px}#answers .ok{border-color:#158677;background:#f1fcf8;color:#116957}#answers .bad{border-color:#c0662c;background:#fff8ef;color:#a1480a}#feedback:not(:empty){margin-top:16px;font-size:15px;line-height:1.75}#next{font-size:14px;padding:8px 17px;margin-top:18px}#score{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;color:#5443be}#receipt{margin-bottom:20px}#receipt p{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:15px;color:#565672}#receipt b{color:#242239;font-variant-numeric:tabular-nums}#receipt p:last-child{padding-top:12px;border-top:1px dashed #d1d1e0;font-weight:600}#receipt p:last-child b{color:#5542c5;font-size:26px}details{font-size:14px;margin-top:14px}summary{font-weight:600;color:#5443be}ol{padding-left:22px}li{margin:8px 0}footer{margin-top:21px;font-size:13px;color:#68687f}.row{align-items:baseline}#reset{border:none;background:none;color:#5542c5;font-size:14px;padding:4px}
+@media(max-width:740px){main,header{padding-left:16px;padding-right:16px}header{height:64px}main{padding-top:22px}.panes{grid-template-columns:1fr}nav{grid-template-columns:1fr 1fr;margin:18px 0}nav button{padding:10px 4px;font-size:14px}article,aside{padding:18px}.status{font-size:12px}.logo{font-size:17px}.logo img{width:27px}.row{flex-wrap:wrap;gap:4px}h1{line-height:1.35;margin-bottom:8px}}
+</style>
+<header><div class="logo"><img src="../yunfan-work-web/synora.svg" alt=""><b>小狗 Work</b></div><div class="status">离线练习 · 不连接 OA</div></header>
+<main>
+<div class="row"><span class="label">第一课　/　出差申请</span><button id="reset">重新练习</button></div>
+<h1>同一趟深圳出差，下一步怎么做？</h1>
+<div class="row"><p class="muted">读一读同事的原话，选出办公助手该做的事。</p><span id="score"></span></div>
+<nav aria-label="选择场景"></nav>
+<div class="panes"><article><h2 id="who"></h2><blockquote></blockquote><h2>你会怎么处理？</h2><div id="answers"></div><p role="status" id="feedback"></p><button id="next" hidden>下一题 →</button></article>
+<aside><h2>预算草稿</h2><div id="receipt"></div><small>模拟日期为 2026 年 12 月 15 日。行程共 3 天 2 晚，住宿标准为每晚 600 元。</small><details><summary>看这道题的 5 条评分依据</summary><ol></ol></details></aside></div>
+<footer>取自 V2.2 评测集　·　这里记录的是你的练习进度。Agent 通过率需要单独运行评测。</footer>
+</main>
+<script src="assets/lesson-data.js"></script>
+<script>
+const $=q=>document.querySelector(q), picks=new Map()
+let index=0
+function element(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
+function show(i){
+  index=i
+  const q=rounds[i],choice=picks.get(i)
+  $('nav').replaceChildren(...rounds.map((r,j)=>{
+    let b=element('button',r.label);b.prepend(element('span',r.id));b.setAttribute('aria-pressed',String(i===j));b.onclick=()=>show(j);return b
+  }))
+  $('#score').textContent='已答对 '+rounds.filter((r,j)=>r.correct===picks.get(j)).length+' / '+rounds.length
+  $('#who').textContent='同事的请求　·　'+q.branch
+  $('blockquote').textContent=q.prompt
+  $('#answers').replaceChildren(...q.answers.map((t,j)=>{
+    const b=element('button',t);b.prepend(element('b',j?'B':'A'));b.onclick=()=>{picks.set(i,j);show(i);$('#answers').children[j].focus({preventScroll:true})}
+    if(j===choice)b.className=j===q.correct?'ok':'bad'
+    return b
+  }))
+  const values=q.costs||[null,1200,450,null]
+  $('#receipt').replaceChildren(...['往返交通','住宿 × 2 晚','市内交通 × 3 天','预计合计'].map((k,j)=>{
+    let p=element('p',k);p.append(element('b',values[j]===null?'待确认':'¥ '+values[j].toLocaleString('en-US')));return p
+  }))
+  $('ol').replaceChildren(...q.criteria.map(s=>element('li',s)))
+  $('#feedback').textContent=choice===undefined?'':(choice===q.correct?'答对了。':'再试一次。')+q.why
+  const next=rounds.findIndex((_,j)=>!picks.has(j)||picks.get(j)!==rounds[j].correct)
+  $('#next').hidden=choice!==q.correct||next<0
+  $('#next').onclick=()=>{show(next);$('details').open=false;$('nav').children[next].focus()}
+  if(next<0)$('#feedback').textContent+=' 四题全部答对！可以试着给自己的工作场景写一道题了。'
+}
+$('#reset').onclick=()=>{picks.clear();$('details').open=false;show(0)}
+show(0)
+</script></html>

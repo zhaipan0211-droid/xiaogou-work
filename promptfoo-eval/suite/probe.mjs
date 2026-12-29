@@ -23,7 +23,7 @@ const r = await capture(
               {
                 id: "call_example",
                 type: "function",
-                function: { name: "mcp__yunfan_oa__whoami", arguments: "{}" },
+                function: { name: "mcp__xiaogou_oa__whoami", arguments: "{}" },
               },
             ],
           }
@@ -48,7 +48,7 @@ const test = await capture(
           id: "call_" + j,
           type: "function",
           function: {
-            name: "mcp__yunfan_oa__" + name,
+            name: "mcp__xiaogou_oa__" + name,
             arguments: JSON.stringify(args),
           },
         },

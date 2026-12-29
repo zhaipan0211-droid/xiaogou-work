@@ -62,7 +62,7 @@ const server = http.createServer(async (req, res) => {
     );
     if (req.method === "GET") {
       if (path === "/api/health")
-        return respond({ app: "yunfan-workbench", version: 1 });
+        return respond({ app: "xiaogou-workbench", version: 1 });
       if (path === "/") {
         const html = read(base + "小狗评测工作台-交互原型.html");
         const state = JSON.stringify(boot()).replaceAll("<", "\\u003c");
@@ -82,7 +82,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (
       req.method !== "POST" ||
-      req.headers["x-yunfan"] !== "workbench" ||
+      req.headers["x-xiaogou"] !== "workbench" ||
       !req.headers["content-type"]?.startsWith("application/json")
     )
       return respond({}, undefined, 403);

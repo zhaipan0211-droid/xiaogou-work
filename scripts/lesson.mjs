@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { strict as assert } from 'node:assert'
-import { tripTotal } from '../Yunfan-Work-3.1/运行版/plugins/yunfan-write-guard/flow.js'
+import { tripTotal } from '../Xiaogou-Work-3.1/运行版/plugins/xiaogou-write-guard/flow.js'
 import { qs, checks } from '../promptfoo-eval/v22/source.mjs'
 
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8')

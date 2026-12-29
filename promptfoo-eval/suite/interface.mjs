@@ -1,10 +1,10 @@
 import { spawn } from "node:child_process";
-import { chromium } from "../../Yunfan-Work-3.0/运行版/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../Xiaogou-Work-3.0/运行版/node_modules/playwright-core/index.mjs";
 import { binary } from "./source.mjs";
 export async function inspect(n, run, env, counts) {
   const child = spawn(
     binary,
-    ["--profile", "yunfan", "--host", "127.0.0.1", "--port", "0", "--no-open"],
+    ["--profile", "xiaogou", "--host", "127.0.0.1", "--port", "0", "--no-open"],
     { env, cwd: run + "/work", stdio: ["ignore", "pipe", "pipe"] },
   );
   let browser,

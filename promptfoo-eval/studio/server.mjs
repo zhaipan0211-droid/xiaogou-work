@@ -266,7 +266,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST") {
       if (
         !req.headers["content-type"]?.startsWith("application/json") ||
-        req.headers["x-yunfan"] !== "studio"
+        req.headers["x-xiaogou"] !== "studio"
       )
         throw Error("仅允许工作台请求");
       let body = "";
@@ -279,7 +279,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === "/api/state") return send(library());
     if (p === "/api/job") return send(progress());
-    if (p === "/api/health") return send({ studio: "yunfan-eval" });
+    if (p === "/api/health") return send({ studio: "xiaogou-eval" });
     if (p === "/api/detail") {
       const r = findRun(url.searchParams.get("run")),
         id = url.searchParams.get("id");
@@ -293,7 +293,7 @@ const server = http.createServer(async (req, res) => {
       const b = url.searchParams.get("baseline");
       res.setHeader(
         "Content-Disposition",
-        'attachment; filename="Yunfan-' + r.id + '.md"',
+        'attachment; filename="Xiaogou-' + r.id + '.md"',
       );
       return send(markdown(r, b ? findRun(b) : null), "text/markdown");
     }

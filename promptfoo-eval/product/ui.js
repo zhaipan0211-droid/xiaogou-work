@@ -15,7 +15,7 @@ async function api(path, body) {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "X-Yunfan": "workbench",
+            "X-Xiaogou": "workbench",
           },
           body: JSON.stringify(body),
         }

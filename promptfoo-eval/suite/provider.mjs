@@ -5,7 +5,7 @@ let live=0
 const count={}
 async function gate(){
  while(true){
-  const dir=process.env.YUNFAN_EVAL_BATCH
+  const dir=process.env.XIAOGOU_EVAL_BATCH
   let limit=8
   if(dir&&fs.existsSync(dir+'/limit'))limit=Number(fs.readFileSync(dir+'/limit','utf8').trim())
   if(live<limit){live++; return}
@@ -14,7 +14,7 @@ async function gate(){
 }
 export default class SuiteProvider {
   id() {
-    return "yunfan-3-isolated";
+    return "xiaogou-3-isolated";
   }
   async callApi(prompt, ctx) {
     const q = qs.find((t) => t.id === ctx.vars.caseId);

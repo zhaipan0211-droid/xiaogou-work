@@ -117,9 +117,9 @@ function invoke(dir, q, round, version) {
       execArgv: [],
       env: {
         ...process.env,
-        YUNFAN_EVAL_BATCH: dir,
-        YUNFAN_EVAL_RUNTIME: version,
-        YUNFAN_JUDGE_MODEL: "deepseek-v4-pro",
+        XIAOGOU_EVAL_BATCH: dir,
+        XIAOGOU_EVAL_RUNTIME: version,
+        XIAOGOU_JUDGE_MODEL: "deepseek-v4-pro",
       },
       stdio: ["ignore", "ignore", "ignore", "ipc"],
       timeout: 1500000,
@@ -233,7 +233,7 @@ async function execute(d, ctx, save) {
       cases,
       kind: scopeKind,
       replay: true,
-      source: d.replay ? "archive" : external ? "http" : "yunfan",
+      source: d.replay ? "archive" : external ? "http" : "xiaogou",
       runtimeHash: external || d.replay ? null : fingerprint(version),
     };
     write(dir + "/plan.json", plan);
@@ -339,7 +339,7 @@ export async function post(route, data, ctx, save) {
     };
     const [promptfoo, studio] = await Promise.all([
       check("15500/health", (x) => x.status === "OK" && !!x.version),
-      check("15510/api/health", (x) => x.studio === "yunfan-eval"),
+      check("15510/api/health", (x) => x.studio === "xiaogou-eval"),
     ]);
     return { promptfoo, studio };
   }

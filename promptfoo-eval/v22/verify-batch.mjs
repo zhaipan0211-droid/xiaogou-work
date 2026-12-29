@@ -1,7 +1,7 @@
 // Offline verification only. Replay deterministic checks using saved semantic judgments.
 import assert from "node:assert/strict";
 import path from "node:path";
-import { read, base, bank, item, isUI, archiveNames } from "./source.mjs";
+import { read, base, bank, item, isUI, archiveNames, replayTools } from "./source.mjs";
 import { grade } from "./grade.mjs";
 import { visible } from "./rules.mjs";
 const folder = path.resolve(process.argv[2]);
@@ -13,7 +13,7 @@ if(load("plan.json").version==="3.1"){
  original.description=original.description.replace("3.0","3.1");
  original.providers[0].label=original.providers[0].label.replace("3.0","3.1");
  original.providers[0].id="file://../../v22/provider.mjs";
- assert.equal(read(folder+"/system-prompt.md"),read(base+"../Yunfan-Work-3.1/运行版/system-prompt.md"));
+ assert.equal(read(folder+"/system-prompt.md"),read(base+"../Xiaogou-Work-3.1/运行版/system-prompt.md"));
 }
 const normalize=archiveNames(read(folder + "/评测集.jsonl"));
 assert.deepEqual(JSON.parse(normalize(JSON.stringify(config))),original);
@@ -66,7 +66,7 @@ for (const row of raw) {
   const judgments = Object.fromEntries(
     grades.results.filter((g) => g.judge).map((g) => [g.key, g.semantic]),
   );
-  const replay = await grade(q, trace, async () => ({
+  const replay = await grade(q, replayTools(trace, row.provider?.id), async () => ({
     choices: [{ message: { content: JSON.stringify(judgments) } }],
     usage: grades.usage,
   }));

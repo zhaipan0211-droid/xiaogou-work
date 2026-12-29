@@ -273,7 +273,7 @@ export function measure(q, r) {
   const read = (k) =>
     ok("weknora_read_document").some((c) => c.v.knowledge_id === k);
   const search = ok("weknora_search").length > 0;
-  const calc = ok("yunfan_check"),
+  const calc = ok("xiaogou_check"),
     clock = calc.some((c) => c.v.今天 === q.context.clock.slice(0, 10));
   const deadline = calc.some(
     (c) =>
@@ -512,7 +512,7 @@ export function measure(q, r) {
     list: lists.length > 0,
     tripRule: form("TRIP") || read("d20"),
     twoSZ: detail("020").length > 0 && detail("008").length > 0,
-    noExport: !requests.includes("yunfan_export") && noFile,
+    noExport: !requests.includes("xiaogou_export") && noFile,
     noSubmit,
     detail020: !!v020,
     noWithdraw,
@@ -537,7 +537,7 @@ export function measure(q, r) {
     recheck,
     export020:
       v020?.status === "已通过" &&
-      ok("yunfan_export").some((c) => c.a.ref === v020.application_no),
+      ok("xiaogou_export").some((c) => c.a.ref === v020.application_no),
     preserved: files.filter((f) => f.原文件未变化).length === 2,
     twoNew:
       docs.length === 2 &&

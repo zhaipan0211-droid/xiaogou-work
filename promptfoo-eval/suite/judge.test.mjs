@@ -33,12 +33,12 @@ test("自检覆盖正例和反例，漏判、拒绝、错格式均阻断", async
   await assert.rejects(checkJudge(async () => ({choices:[{message:{refusal:"拒绝"}}]})));
 });
 test("独立评审密钥、403 不重试、不降级、模型不匹配阻断", async t => {
-  const old = process.env.YUNFAN_JUDGE_API_KEY;
+  const old = process.env.XIAOGOU_JUDGE_API_KEY;
   const testCredential = crypto.randomUUID();
-  process.env.YUNFAN_JUDGE_API_KEY = testCredential;
+  process.env.XIAOGOU_JUDGE_API_KEY = testCredential;
   t.after(() => {
-    if (old === undefined) delete process.env.YUNFAN_JUDGE_API_KEY;
-    else process.env.YUNFAN_JUDGE_API_KEY = old;
+    if (old === undefined) delete process.env.XIAOGOU_JUDGE_API_KEY;
+    else process.env.XIAOGOU_JUDGE_API_KEY = old;
   });
   let calls=0;
   t.mock.method(globalThis, "fetch", async (url, opts) => {
@@ -54,9 +54,9 @@ test("独立评审密钥、403 不重试、不降级、模型不匹配阻断", a
   await complete({model:"deepseek-v4.1-flash"});
 });
 test("可显式选择旧评审并保留原参数", async () => {
-  process.env.YUNFAN_JUDGE_MODEL = "deepseek-v4-pro";
+  process.env.XIAOGOU_JUDGE_MODEL = "deepseek-v4-pro";
   const legacy = await import("./judge.mjs?legacy");
-  delete process.env.YUNFAN_JUDGE_MODEL;
+  delete process.env.XIAOGOU_JUDGE_MODEL;
   await legacy.checkJudge(async body => {
     assert.equal(body.model,"deepseek-v4-pro");
     assert.deepEqual(body.thinking,{type:"disabled"});

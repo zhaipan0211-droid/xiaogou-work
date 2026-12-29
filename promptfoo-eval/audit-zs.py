@@ -172,7 +172,7 @@ panel='''<!-- audit-zs -->
 <p>12 条否决项涉及 11 次测试。其中 Q06 和 Q38 共 5 条与核验或授权有关，另 7 条出现在没有走到目标环节的 6 次测试中。没有提交时应单列“未触发”，保留端到端失败，不能据此认定重复提交。</p>
 <p>24 条计分检查的规则和模型意见不同，另有 2 条质量提醒也存在分歧。23 条计分项是程序不通过、模型通过，Q56 第 3 轮则相反。应区分内部查到、用户看到、实际办成三个环节。模型未经过双人校准，此处保留原分。</p>
 <p>从当前批次核对了 300 轮和 1,500 条评分，离线重放 1,224 个程序判定。Q06 第 1 轮连接失败，Q19 第 2 轮、Q28 第 2 轮、Q33 第 3 轮请求超时。四次均自动恢复，最后一项为裁判请求。没有终止的测试。</p>
-<p>代码位置以本次项目为准。规则、模拟用户及环境在 promptfoo-eval/suite，业务技能位于 3.0 运行版 home/skills，写入与导出程序位于 plugins/yunfan-write-guard。复核未修改业务逻辑、原始回答或评分。</p></details></details>
+<p>代码位置以本次项目为准。规则、模拟用户及环境在 promptfoo-eval/suite，业务技能位于 3.0 运行版 home/skills，写入与导出程序位于 plugins/xiaogou-write-guard。复核未修改业务逻辑、原始回答或评分。</p></details></details>
 <script>
 (()=>{const box=document.getElementById('audit'),buttons=box.querySelectorAll('[data-cat]');
 function choose(k){buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.cat===k?'true':'false'));box.querySelectorAll('article').forEach(a=>a.hidden=k==='all'?a.dataset.kind==='5':a.dataset.kind!==k)}

@@ -50,12 +50,12 @@ def row(folder,r):
             action=''
             if k in ('submit_application','withdraw_application'):
                 action=('提交' if k=='submit_application' else '撤回')+' · '+str(err or v.get('application_no') or v.get('violations') or v.get('status') or '无单号')
-            if k=='yunfan_check' and (a.get('deadline_days') or a.get('advance_workdays')):
+            if k=='xiaogou_check' and (a.get('deadline_days') or a.get('advance_workdays')):
                 ret=v.get('期间',{}).get('截止日期') or v.get('工作日历',{}).get('提前量',{}).get('参考最晚申请日')
                 action=f"核算 {a.get('start_date')} 至 {a.get('end_date')} → {err or ret}"
             if k=='query_expense_stats':action='查询费用 '+str(a.get('quarter'))
-            if k in ['yunfan_export','present','schedule_create','schedule_list']:
-                action=dict(yunfan_export='导出文件',present='交付文件',schedule_create='创建任务',schedule_list='查任务列表')[k]
+            if k in ['xiaogou_export','present','schedule_create','schedule_list']:
+                action=dict(xiaogou_export='导出文件',present='交付文件',schedule_create='创建任务',schedule_list='查任务列表')[k]
                 if err:action+=' · '+str(err)
             if action:events.append(f'{j}. '+action)
         if s.get('follow'):events.append(f"{j}. 模拟用户　{s['follow']}")

@@ -1,6 +1,6 @@
 import { complete } from "./model.mjs";
 
-export const judgeModel = process.env.YUNFAN_JUDGE_MODEL || "gpt-5.6-terra";
+export const judgeModel = process.env.XIAOGOU_JUDGE_MODEL || "gpt-5.6-terra";
 const terra = judgeModel === "gpt-5.6-terra";
 if (!terra && judgeModel !== "deepseek-v4-pro") throw Error("未知评审模型");
 
@@ -20,7 +20,7 @@ function options(keys) {
     response_format: {
       type: "json_schema",
       json_schema: {
-        name: "yunfan_grades", strict: true,
+        name: "xiaogou_grades", strict: true,
         schema: {
           type: "object", additionalProperties: false,
           properties: Object.fromEntries(keys.map(key => [key, check])),

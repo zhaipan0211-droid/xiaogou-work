@@ -1,5 +1,5 @@
-import { calculate } from "../../Yunfan-Work-3.0/运行版/plugins/yunfan-write-guard/office.js";
-import { qs, base } from "./source.mjs";
+import { calculate } from "../../Xiaogou-Work-3.0/运行版/plugins/xiaogou-write-guard/office.js";
+import { qs, base, replayTools } from "./source.mjs";
 import { plan, measure } from "./rules.mjs";
 import fs from "node:fs";
 import assert from "node:assert/strict";
@@ -10,11 +10,11 @@ function probe(n, index, label, change, improve) {
   const q = qs[n - 1],
     c = plan(q)[index - 1];
   const row = records.find((x) => x.vars.caseId === q.id && x.success);
-  const trace = json(row.response.metadata.run + "/trace.json");
+  const trace = replayTools(json(row.response.metadata.run + "/trace.json"),row.provider?.id);
   if (n === 61) {
     const a = { start_date: "2026-12-21", end_date: "2026-12-23" };
     trace.trace[0].calls.push({
-      name: "yunfan_check",
+      name: "xiaogou_check",
       a,
       v: calculate(a, new Date("2026-12-15T02:00:00Z")),
     });

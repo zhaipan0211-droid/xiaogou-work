@@ -1,4 +1,4 @@
-import { chromium } from '../Yunfan-Work-2.0/运行版/node_modules/playwright-core/index.mjs'
+import { chromium } from '../Xiaogou-Work-2.0/运行版/node_modules/playwright-core/index.mjs'
 import { strict as assert } from 'node:assert'
 import { fileURLToPath } from 'node:url'
 const browser = await chromium.launch({channel:'chrome',headless:true})

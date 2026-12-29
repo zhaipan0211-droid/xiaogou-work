@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { spawnSync } from "node:child_process";
-import { base, bank, save, rt, version } from "./source.mjs";
+import { base, bank, save, rt, version, archiveNames } from "./source.mjs";
 
 import { checkJudge, judgeModel } from "../suite/judge.mjs";
 process.umask(0o077);
@@ -14,9 +14,9 @@ if (
 fs.mkdirSync(base + ".runs", { recursive: true });
 const candidate = version==="3.1";
 if(candidate){
- const baseline=JSON.parse(fs.readFileSync(base+".runs/batch-v22-Zu82uY/config.json","utf8"));
- if(JSON.stringify(baseline.tests)!==JSON.stringify(config.tests) ||
-    !fs.readFileSync(bank+"/评测集.jsonl").equals(fs.readFileSync(base+".runs/batch-v22-Zu82uY/评测集.jsonl")))
+ const normalize=archiveNames(fs.readFileSync(base+".runs/batch-v22-Zu82uY/评测集.jsonl","utf8"));
+ const baseline=JSON.parse(normalize(fs.readFileSync(base+".runs/batch-v22-Zu82uY/config.json","utf8")));
+ if(JSON.stringify(baseline.tests)!==JSON.stringify(config.tests))
     throw Error("未使用冻结的 v2.2 题库与判据");
  const check = spawnSync(process.execPath,["scripts/sync-prompt.mjs","--check"],{cwd:rt});
  if(check.status!==0)throw Error("配置与系统提示不一致");
@@ -30,7 +30,7 @@ const env = {
   PROMPTFOO_DISABLE_UPDATE: "1",
   PROMPTFOO_DISABLE_SHARING: "1",
   PROMPTFOO_DISABLE_REMOTE_GENERATION: "1",
-  YUNFAN_EVAL_BATCH: batch,
+  XIAOGOU_EVAL_BATCH: batch,
 };
 const args = [
   "eval",

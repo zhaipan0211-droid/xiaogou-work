@@ -1,5 +1,5 @@
 import fs from "node:fs";
-export const name = "yunfan-test-tools";
+export const name = "xiaogou-test-tools";
 export const inject = ["tools"];
 export function apply(ctx) {
   const definitions = JSON.parse(

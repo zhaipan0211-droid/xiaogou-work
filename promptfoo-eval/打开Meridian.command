@@ -10,7 +10,7 @@ show_home() {
  fi
 }
 ready() {
- /usr/bin/curl -fsS --max-time 2 "$url/api/health" 2>/dev/null | grep -q 'yunfan-workbench'
+ /usr/bin/curl -fsS --max-time 2 "$url/api/health" 2>/dev/null | grep -q 'xiaogou-workbench'
 }
 if ready; then
  show_home "$@"

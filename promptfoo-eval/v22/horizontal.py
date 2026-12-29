@@ -5,7 +5,7 @@ from copy import deepcopy
 import json,uuid,re,datetime,os,sqlite3
 os.umask(0o077)
 root=Path(__file__).resolve().parents[1]
-dest=root/'.runs/yunfan-horizontal-v22'
+dest=root/'.runs/xiaogou-horizontal-v22'
 dest.mkdir(exist_ok=True)
 def read(p):return json.loads(p.read_text())
 folders=[root/'.runs'/n for n in ('batch-v22-Zu82uY','batch-v22-v31-6cHdK1')]

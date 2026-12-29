@@ -114,7 +114,7 @@ async function api(url, body) {
     body
       ? {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Yunfan": "studio" },
+          headers: { "Content-Type": "application/json", "X-Xiaogou": "studio" },
           body: JSON.stringify(body),
         }
       : {},

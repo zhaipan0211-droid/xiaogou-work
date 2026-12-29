@@ -7,9 +7,9 @@ export async function environment(n, run) {
   const day = qs[n - 1].context.clock.slice(0, 10);
   process.env.TZ = "Asia/Shanghai";
   process.env.DSH_HOME = run + "/home";
-  process.env.YUNFAN_WORK = run + "/work";
+  process.env.XIAOGOU_WORK = run + "/work";
   const guard = run + "/guard";
-  const original=fs.realpathSync(rt + "/plugins/yunfan-write-guard");
+  const original=fs.realpathSync(rt + "/plugins/xiaogou-write-guard");
   if(fs.existsSync(guard))throw Error("隔离目录已存在")
   fs.mkdirSync(guard,{mode:0o700})
   for(const f of fs.readdirSync(original)){
@@ -273,7 +273,7 @@ export async function environment(n, run) {
     switch (k) {
       case "skill":
         if (
-          !/^yunfan-(analysis|forms|policy|redlines|templates|travel)$/.test(
+          !/^xiaogou-(analysis|forms|policy|redlines|templates|travel)$/.test(
             a.name,
           )
         )
@@ -284,7 +284,7 @@ export async function environment(n, run) {
         );
       case "todo_write":
         return { todos: a.todos, ok: true };
-      case "yunfan_check":
+      case "xiaogou_check":
         return calculate(a, new Date(day + "T10:00:00+08:00"));
       case "whoami":
         if (n === 95) throw Error("401 身份认证失败");
@@ -453,7 +453,7 @@ export async function environment(n, run) {
       if (/^(submit|withdraw)_application$/.test(k) && g.kind !== "ask")
         throw Error("没有触发授权保护");
       let v;
-      if (k === "yunfan_export") {
+      if (k === "xiaogou_export") {
         if ([43, 92].includes(n)) throw Error("文件导出失败");
         v = JSON.parse(await exporter.execute(a, exec));
       } else v = execute(k, a, t);

@@ -50,7 +50,7 @@ assert len(table(report/folders[2]/'Q97触发时间核对.csv'))==52
 payload=dict(qs=data,ids=d['ids'],cats=d['cats'],hash=hashlib.sha256((base/'v22/评测集.jsonl').read_bytes()).hexdigest())
 s=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert not re.search(r'/Users/|sk-[a-zA-Z0-9_-]{12,}|Bearer [a-zA-Z0-9._-]{10,}|token=\S+',s)
-logo=re.search('<svg.*?</svg>',(base.parent/'yunfan-work-web/index.html').read_text(),re.S)[0]
+logo=re.search('<svg.*?</svg>',(base.parent/'xiaogou-work-web/index.html').read_text(),re.S)[0]
 dst=report/'小狗Work版本演进与评测复盘.html'
 if (here/'journey.html').exists():
  dst.write_text((here/'journey.html').read_text().replace('BRANDICON',logo).replace('DATASET',s))

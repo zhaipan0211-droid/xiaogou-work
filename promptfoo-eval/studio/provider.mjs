@@ -1,13 +1,13 @@
 import fs from "node:fs";
 import { fork } from "node:child_process";
 import { base } from "../v22/source.mjs";
-const dir = process.env.YUNFAN_EVAL_BATCH;
+const dir = process.env.XIAOGOU_EVAL_BATCH;
 const plan = JSON.parse(fs.readFileSync(dir + "/plan.json"));
 const roster = new Map(plan.cases.map((q) => [q.id, q]));
 const count = new Map();
 export default class Provider {
   id() {
-    return "yunfan-studio-" + plan.version;
+    return "xiaogou-studio-" + plan.version;
   }
   async callApi(id, ctx) {
     const q = roster.get(ctx.vars.caseId);

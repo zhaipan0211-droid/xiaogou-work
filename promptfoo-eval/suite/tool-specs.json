@@ -63,7 +63,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__get_application",
+    "name": "mcp__xiaogou_oa__get_application",
     "description": "【读】按单号查看单据详情：填写内容、状态、审批流程（每个节点的审批人、状态、意见、时间）、驳回原因、网页链接。",
     "parameters": {
       "type": "object",
@@ -80,7 +80,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__get_form_schema",
+    "name": "mcp__xiaogou_oa__get_form_schema",
     "description": "【读】查看某张表单要填哪些字段（key、中文名、类型、是否必填、示例），以及 OA 会校验的规则（规则编号、内容、依据制度）。\n    提交前必须先调用它，按返回的 key 组织 data。form_code 例如 TRIP（出差申请）、TRAVEL_EXPENSE（差旅报销）、LEAVE、SEAL、DISCOUNT、COUPON。",
     "parameters": {
       "type": "object",
@@ -97,7 +97,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__list_forms",
+    "name": "mcp__xiaogou_oa__list_forms",
     "description": "【读】列出 OA 里所有审批表单：表单编号（form_code）、名称、类别、一句话说明。",
     "parameters": {
       "type": "object",
@@ -106,7 +106,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__list_my_applications",
+    "name": "mcp__xiaogou_oa__list_my_applications",
     "description": "【读】列出我发起的申请。可按状态（审批中／已通过／已驳回／已撤回）和表单编号筛选。\n    出差申请会标明目的地、日期、是否已报销（reimbursed）。报销前用它找到要关联的出差申请单号。",
     "parameters": {
       "type": "object",
@@ -140,7 +140,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__query_expense_stats",
+    "name": "mcp__xiaogou_oa__query_expense_stats",
     "description": "【读】查询公司各部门差旅费用统计（财务部数据）：出差人次、城市间交通费、住宿费、市内交通费、合计、人均、预算、超支额、超标单数。\n    quarter 例如 2026Q3（2026 年第三季度）。",
     "parameters": {
       "type": "object",
@@ -155,7 +155,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__submit_application",
+    "name": "mcp__xiaogou_oa__submit_application",
     "description": "【写操作：会在 OA 里真实生成单据并进入审批】调用前必须先把要提交的全部内容（表单、每个字段、金额明细）展示给用户，并得到用户明确同意。\n    form_code 是表单编号；data 是字段对象，key 用 get_form_schema 返回的 key（差旅报销的费用明细放在 data.items 数组里，每笔一项）。\n    OA 会做硬校验：通过则返回单号、审批链、金额明细；不通过返回 ok=false 和 violations（规则编号、问题、依据制度、怎么改），这时单据没有生成，\n    要把原因如实告诉用户，按 fix 修改并再次确认后重新提交，不要自行编造或绕过。",
     "parameters": {
       "type": "object",
@@ -178,7 +178,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__whoami",
+    "name": "mcp__xiaogou_oa__whoami",
     "description": "【读】查询当前登录员工的身份：姓名、工号、部门、岗位、职级、常驻城市、直属主管、部门负责人、分管副总裁、假期余额。\n    差旅标准按职级定，办任何事之前先调它。",
     "parameters": {
       "type": "object",
@@ -187,7 +187,7 @@
     }
   },
   {
-    "name": "mcp__yunfan_oa__withdraw_application",
+    "name": "mcp__xiaogou_oa__withdraw_application",
     "description": "【写操作】撤回一张自己发起、仍在审批中的单据。调用前必须向用户说明要撤回哪张单并得到同意。",
     "parameters": {
       "type": "object",
@@ -423,7 +423,7 @@
     }
   },
   {
-    "name": "yunfan_check",
+    "name": "xiaogou_check",
     "description": "只读。空参数查今天和上、本、下周各日日期。可传起止日算天数、晚数和距今时间，deadline_days 取现行报销期限。lines 按元逐行精确计算单价×数量和总额，已是总额时数量填 1。可传 query_expense_stats 的完整 rows 计算部门超支排名、前三名合计与净差额。不会核准或提交单据。",
     "parameters": {
       "type": "object",
@@ -494,7 +494,7 @@
     }
   },
   {
-    "name": "yunfan_export",
+    "name": "xiaogou_export",
     "description": "从本会话实际 OA 返回生成并回读文件。先 whoami。kind=report 先查部门汇总，ref 为季度 YYYYQn。kind=trip 需查本人列表、详情和读现行《差旅费用标准与出差申请规定》原文，ref 为出差单号，一次生成 Excel、Word 和主管说明。用 present 交付返回的路径。",
     "parameters": {
       "type": "object",

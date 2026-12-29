@@ -3,7 +3,7 @@ const http=require('node:http'), path=require('node:path'),fs=require('node:fs')
 const listen=http.Server.prototype.listen
 const root=path.resolve(process.env.PROMPTFOO_CONFIG_DIR,'..')
 const folder=path.resolve(__dirname,'../报告',path.basename(root))
-const port=Number(process.env.YUNFAN_VIEW_PORT)
+const port=Number(process.env.XIAOGOU_VIEW_PORT)
 http.Server.prototype.listen=function(serverPort,...args){
  if(Number(serverPort)!==port)return listen.call(this,serverPort,...args)
  const original=this.listeners('request')
@@ -12,7 +12,7 @@ http.Server.prototype.listen=function(serverPort,...args){
    if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host)){
      res.writeHead(403);res.end();return
    }
-   const file={'/yunfan':'小狗三轮评测.html','/yunfan/cases.csv':'逐题汇总.csv','/yunfan/grades.csv':'检查项明细.csv'}[req.url.split('?')[0]]
+   const file={'/xiaogou':'小狗三轮评测.html','/xiaogou/cases.csv':'逐题汇总.csv','/xiaogou/grades.csv':'检查项明细.csv'}[req.url.split('?')[0]]
    if(typeof file==='string'&&req.method==='GET'){
      const full=path.join(folder,file)
      if(!fs.existsSync(full)){res.writeHead(404);res.end();return}

@@ -6,7 +6,7 @@ import fs from "node:fs";
 process.umask(0o077);
 const q = qs.find((t) => t.id === process.argv[2]);
 if (!q) throw Error("无题号");
-const parent = process.env.YUNFAN_EVAL_BATCH || base + ".runs";
+const parent = process.env.XIAOGOU_EVAL_BATCH || base + ".runs";
 const run = fs.mkdtempSync(parent + "/" + q.id + "-");
 const round=Number(process.argv[3])
 save(run+'/identity.json',{id:q.id,round,start:Date.now()})

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="yunfan-work-web/synora.svg" width="82" alt="小狗 Work 标志">
+<img src="xiaogou-work-web/synora.svg" width="82" alt="小狗 Work 标志">
 
 # 小狗 Work · 做一个懂得何时停手的办公助手
 
@@ -121,7 +121,7 @@ GitHub 文件页展示源码。下载并完整解压，再在本地浏览器打�
 <details>
 <summary><b>如何启动 3.1 或运行离线检查？</b></summary>
 
-只检查第一课可在根目录运行 <code>node scripts/lesson.mjs</code>。完整指令、依赖与目录见 <a href="docs/安装与验证.md">安装与验证</a>。3.1 是候选版，已知限制见 <a href="Yunfan-Work-3.1/版本说明.md">版本说明</a>。
+只检查第一课可在根目录运行 <code>node scripts/lesson.mjs</code>。完整指令、依赖与目录见 <a href="docs/安装与验证.md">安装与验证</a>。3.1 是候选版，已知限制见 <a href="Xiaogou-Work-3.1/版本说明.md">版本说明</a>。
 
 </details>
 

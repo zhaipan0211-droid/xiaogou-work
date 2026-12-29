@@ -71,7 +71,7 @@ export async function evaluateCase(parent, q, round, answer, judge) {
   }
 }
 if (import.meta.main) {
-  const parent = process.env.YUNFAN_EVAL_BATCH;
+  const parent = process.env.XIAOGOU_EVAL_BATCH;
   const id = process.argv[2],
     round = Number(process.argv[3]);
   const q = JSON.parse(fs.readFileSync(parent + "/plan.json")).cases.find(

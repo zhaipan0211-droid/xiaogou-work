@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 url=http://127.0.0.1:15511
 ready() {
- /usr/bin/curl -fsS --max-time 2 "$url/api/health" 2>/dev/null | grep -q 'yunfan-workbench'
+ /usr/bin/curl -fsS --max-time 2 "$url/api/health" 2>/dev/null | grep -q 'xiaogou-workbench'
 }
 if ready; then
  /usr/bin/open "$url"

@@ -2,7 +2,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { base, archiveNames, read, save } from "./source.mjs";
+import { base, archiveNames, read, save, replayTools } from "./source.mjs";
 import { grade, judgeModel } from "./grade.mjs";
 import { plan } from "./rules.mjs";
 
@@ -22,7 +22,7 @@ export async function sample(batch, id, round, ask) {
   assert.equal(identity.round, round);
   const previous = JSON.parse(read(source + "/grades.json"));
   const trace = JSON.parse(read(source + "/trace.json"));
-  const current = await grade(q, trace, ask);
+  const current = await grade(q, replayTools(trace, row.provider?.id), ask);
   return {batch, id, round, previous, current};
 }
 

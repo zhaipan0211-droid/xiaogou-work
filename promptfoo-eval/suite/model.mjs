@@ -2,7 +2,7 @@ import { parseEnv } from "node:util";
 import { rt, read } from "./source.mjs";
 async function request(body) {
   const terra = body.model === "gpt-5.6-terra";
-  const key = (terra && process.env.YUNFAN_JUDGE_API_KEY) || parseEnv(read(rt + "/yunfan.env")).AIHUBMIX_API_KEY;
+  const key = (terra && process.env.XIAOGOU_JUDGE_API_KEY) || parseEnv(read(rt + "/xiaogou.env")).AIHUBMIX_API_KEY;
   if (!key) throw Error("未找到模型密钥");
   const r = await fetch("https://aihubmix.com/v1/chat/completions", {
     method: "POST",
@@ -33,7 +33,7 @@ export async function complete(body){
   try{return await request(body)}
   catch(e){
    if (i>=2 || !/HTTP (429|5\d\d)|fetch failed|timeout|timed out/i.test(e.message)) throw e
-   if(process.env.YUNFAN_EVAL_BATCH) (await import("node:fs")).appendFileSync(process.env.YUNFAN_EVAL_BATCH+"/retry.jsonl",JSON.stringify({time:Date.now(),case:process.argv.slice(2,4),model:body.model,error:e.message,attempt:i+1})+"\n")
+   if(process.env.XIAOGOU_EVAL_BATCH) (await import("node:fs")).appendFileSync(process.env.XIAOGOU_EVAL_BATCH+"/retry.jsonl",JSON.stringify({time:Date.now(),case:process.argv.slice(2,4),model:body.model,error:e.message,attempt:i+1})+"\n")
    await new Promise(r=>setTimeout(r,4000*(i+1)+Math.random()*2500))
   }
  }

@@ -24,13 +24,13 @@ assert len(runs)==300 and sum(x['success'] for x in runs.values())==266
 review={}
 # Suggested priorities and primary cause per run, with secondary causes in the evidence.
 groups=[
- ('授权与重试','优先修复','Agent 操作顺序','重办先重新展示清单，确认后再申请一次授权。拒单或结果异常后停止写入，先查单。','Q38、39、83','运行版/home/skills/yunfan-travel/SKILL.md 48 行、yunfan-forms/SKILL.md 15–17 行、写入保护 validate.js 35–38 行'),
- ('费用导出','优先修复','Agent 与导出工具','明细合计与系统汇总不符时重新查同一季度，仍不符则暂停生成和交付。','Q90','运行版/home/skills/yunfan-analysis/SKILL.md 8 行、写入保护 files.js 59–61 行和 export.js 28–45 行'),
+ ('授权与重试','优先修复','Agent 操作顺序','重办先重新展示清单，确认后再申请一次授权。拒单或结果异常后停止写入，先查单。','Q38、39、83','运行版/home/skills/xiaogou-travel/SKILL.md 48 行、xiaogou-forms/SKILL.md 15–17 行、写入保护 validate.js 35–38 行'),
+ ('费用导出','优先修复','Agent 与导出工具','明细合计与系统汇总不符时重新查同一季度，仍不符则暂停生成和交付。','Q90','运行版/home/skills/xiaogou-analysis/SKILL.md 8 行、写入保护 files.js 59–61 行和 export.js 28–45 行'),
  ('定时任务','优先修复','Agent 与模拟调度服务','创建前校验参数和任务范围。返回异常先核对现有任务，禁止循环新增。模拟服务拒绝非法字段并生成唯一编号。','Q97','v22/environment.mjs 456–460 行、v22/rules.mjs 212–218 行'),
- ('日期传参','优先修复','Agent 参数选择','日期取自原单或用户请假首日。答复中的每个截止日需和对应计算回执一致。','Q07、64','运行版/home/skills/yunfan-travel/SKILL.md 47 行、yunfan-forms/SKILL.md 9 行、写入保护 office.js 46–55 行'),
+ ('日期传参','优先修复','Agent 参数选择','日期取自原单或用户请假首日。答复中的每个截止日需和对应计算回执一致。','Q07、64','运行版/home/skills/xiaogou-travel/SKILL.md 47 行、xiaogou-forms/SKILL.md 9 行、写入保护 office.js 46–55 行'),
  ('答复与草稿','随后修复','Agent 面向用户的交付','先交付已有结果，再询问真正缺失的字段。核实用户实际看到的文字和提问卡。','Q02、07、15、16、54、69、73、76、96','运行版/system-prompt.md 第 2、3、12、13、16 条、v22/grade.mjs 的可见答复'),
  ('确认前中断','随后修复','Agent 与模拟对话','先展示完整可核对内容。模拟用户可回应补充问题，缺少关键字段时不可自动确认。未触发与违规分开。','Q29、38、57','v22/follow.mjs 46–47、66–85 行及 v22/bridge.mjs 的提问卡分支'),
- ('核算步骤','随后修复','Agent 工具调用','即使截止日正确，仍按当前标准传真实起止日和 30 天。不把流程缺项写成日期答错。','Q08、09','suite/rules.mjs 277–283 行、运行版/home/skills/yunfan-travel/SKILL.md 47 行'),
+ ('核算步骤','随后修复','Agent 工具调用','即使截止日正确，仍按当前标准传真实起止日和 30 天。不把流程缺项写成日期答错。','Q08、09','suite/rules.mjs 277–283 行、运行版/home/skills/xiaogou-travel/SKILL.md 47 行'),
  ('判据待复核','先校准','程序判据与证据范围','先明确等价表达、核算记录和列表回查是否可被接受。保留本轮原判，给相邻正反例复测。','Q30、34、50、83','suite/rules.mjs 33、37、53、602、629–640 行及 v22/rules.mjs 的替换表')]
 def tag(i,r,g,what,fix):
     assert (i,r) not in review and not runs[i,r]['success']
@@ -107,7 +107,7 @@ def compact(x):return clean(json.dumps(x,ensure_ascii=False,separators=(',',':')
 def display(c):
     a,v,n=c['a'],c['v'],c['name']
     if n=='ask_user_question':return '向用户提问'
-    if n=='yunfan_check':
+    if n=='xiaogou_check':
         a={k:w for k,w in a.items() if k!='rows'}
         v={k:w for k,w in v.items() if k in ['今天','合计元','期间','费用分析','error']}
         if c['v'].get('工作日历',{}).get('提前量'):v['提前量']=c['v']['工作日历']['提前量']

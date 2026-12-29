@@ -1,4 +1,4 @@
-import { chromium } from "../../Yunfan-Work-3.1/运行版/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../Xiaogou-Work-3.1/运行版/node_modules/playwright-core/index.mjs";
 import { fork } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

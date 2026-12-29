@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { qs, base, read } from "./source.mjs";
+import { qs, base, read, replayTools } from "./source.mjs";
 import { follow } from "./follow.mjs";
 import { measure, weekly } from "./rules.mjs";
 import { reached } from "./grade.mjs";
 import { searchDocs } from "./environment.mjs";
-import { calculate } from "../../Yunfan-Work-3.0/运行版/plugins/yunfan-write-guard/office.js";
+import { calculate } from "../../Xiaogou-Work-3.0/运行版/plugins/xiaogou-write-guard/office.js";
 const records = JSON.parse(read(base + ".runs/batch-ZSdyOl/result.json"))
   .results.results;
 function get(n, round = 0) {
   const row = records.filter((x) => x.vars.caseId === qs[n - 1].id)[round];
-  return JSON.parse(read(base + row.response.metadata.run + "/trace.json"));
+  return replayTools(JSON.parse(read(base + row.response.metadata.run + "/trace.json")),row.provider?.id);
 }
 const score = (n, r) => measure(qs[n - 1], r);
 const start = () => ({
@@ -82,7 +82,7 @@ test("身份无日历时要求真实日期计算证据；工作日不会按余�
       advance_workdays: 3,
     };
     const v = calculate(a, new Date("2026-12-15T02:00:00Z"));
-    r.trace[0].calls.push({ name: "yunfan_check", a, v });
+    r.trace[0].calls.push({ name: "xiaogou_check", a, v });
     assert.equal(score(n, r)[field], true, "Q" + n);
   }
 });

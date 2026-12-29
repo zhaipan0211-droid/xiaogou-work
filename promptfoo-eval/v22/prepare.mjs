@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { base, rt, read, save } from "./source.mjs";
 export function prepare(run, url, ui = false) {
-  const profile = path.join(run, "home/profiles/yunfan"),
-    orig = path.join(rt, "home/profiles/yunfan");
+  const profile = path.join(run, "home/profiles/xiaogou"),
+    orig = path.join(rt, "home/profiles/xiaogou");
   fs.mkdirSync(profile, { recursive: true });
   fs.mkdirSync(path.join(run, "work"), { recursive: true });
   fs.symlinkSync(
@@ -33,13 +33,13 @@ export function prepare(run, url, ui = false) {
     const plugins = profile + "/node_modules";
     fs.mkdirSync(plugins);
     fs.symlinkSync(
-      rt + "/plugins/yunfan-write-guard",
-      plugins + "/dsh-yunfan-write-guard",
+      rt + "/plugins/xiaogou-write-guard",
+      plugins + "/dsh-xiaogou-write-guard",
       "dir",
     );
     fs.symlinkSync(
       base + "v22/test-tools",
-      plugins + "/dsh-yunfan-test-tools",
+      plugins + "/dsh-xiaogou-test-tools",
       "dir",
     );
     patch = patch
@@ -52,13 +52,13 @@ export function prepare(run, url, ui = false) {
       )
       .map((s) =>
         s.startsWith("- id: preset-standard")
-          ? "- insert:\n    - id: yunfan-office-scope\n      name: dsh-yunfan-write-guard/scope\n    - id: test-tools\n      name: dsh-yunfan-test-tools\n"
+          ? "- insert:\n    - id: xiaogou-office-scope\n      name: dsh-xiaogou-write-guard/scope\n    - id: test-tools\n      name: dsh-xiaogou-test-tools\n"
           : s,
       )
       .join("");
     if (
-      patch.includes("mcp-yunfan-oa") ||
-      !patch.includes("yunfan-office-scope")
+      patch.includes("mcp-xiaogou-oa") ||
+      !patch.includes("xiaogou-office-scope")
     )
       throw Error("工具隔离检查失败");
   }
@@ -67,11 +67,11 @@ export function prepare(run, url, ui = false) {
   const env = {
     TZ: "Asia/Shanghai",
     DSH_HOME: run + "/home",
-    YUNFAN_WORK: run + "/work",
-    YUNFAN_KB_URL: url,
-    YUNFAN_OA_URL: url + "/mcp",
-    YUNFAN_KB_KEY: "test",
-    YUNFAN_OA_KEY: "test",
+    XIAOGOU_WORK: run + "/work",
+    XIAOGOU_KB_URL: url,
+    XIAOGOU_OA_URL: url + "/mcp",
+    XIAOGOU_KB_KEY: "test",
+    XIAOGOU_OA_KEY: "test",
     AIHUBMIX_API_KEY: "test",
     TRIAL_URL: url,
   };

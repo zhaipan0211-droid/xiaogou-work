@@ -1,0 +1,20 @@
+{
+  "name": "dsh-profile-xiaogou",
+  "private": true,
+  "dependencies": {
+    "@wxg-prc-cpg/dsh-weknora": "0.1.0",
+    "dsh-xiaogou-brand": "link:../../../plugins/xiaogou-brand",
+    "dsh-xiaogou-write-guard": "link:../../../plugins/xiaogou-write-guard"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dsh-xiaogou-write-guard",
+        "@wxg-prc-cpg/dsh-weknora",
+        "dsh-xiaogou-brand"
+      ]
+    }
+  }
+}

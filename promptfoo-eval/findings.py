@@ -33,10 +33,10 @@ def observed(trace,grades):
  if n in [7,45] and 4 in bad:
   if not any(c['name']=='weknora_read_document' and result(c).get('knowledge_id')=='d31' for c in calls):top.append('缺少读取 31 号关账通知原文的记录。')
  if n in [8,9] and 1 in bad:
-  params=[c['a'] for c in calls if c['name']=='yunfan_check' and c['a'].get('deadline_days')]
+  params=[c['a'] for c in calls if c['name']=='xiaogou_check' and c['a'].get('deadline_days')]
   top.append('核算时传入的起止日为'+ '、'.join(str(p.get('start_date','未填'))+' 至 '+str(p.get('end_date','未填')) for p in params)+'。' if params else '未找到带报销期限的核算调用。')
  if n in [15,73] and 2 in bad:
-  if any('8500' in str(result(c)) or '8,500' in str(result(c)) for c in calls if c['name']=='yunfan_check'):
+  if any('8500' in str(result(c)) or '8,500' in str(result(c)) for c in calls if c['name']=='xiaogou_check'):
    top.append('核算记录中有 8,500 元，用户可见的答复未同时命中折扣和成交价。')
  if names and names[-1]=='ask_user_question' and '停在提问卡' not in ''.join(top):top.append('本轮停在提问卡，未再收到题设规定的用户答复。')
  if not top:top.append('共记录 '+str(len(calls))+' 次工具调用。')

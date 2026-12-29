@@ -114,7 +114,7 @@ export async function capture(q, run, localTest) {
                 ? {
                     protocolVersion: p.params.protocolVersion,
                     capabilities: { tools: {} },
-                    serverInfo: { name: "yunfan_oa", version: "1" },
+                    serverInfo: { name: "xiaogou_oa", version: "1" },
                   }
                 : p.method === "tools/list"
                   ? { tools: JSON.parse(read(base + "suite/oa-tools.json")) }
@@ -253,7 +253,7 @@ export async function capture(q, run, localTest) {
           binary,
           [
             "--profile",
-            "yunfan",
+            "xiaogou",
             "--approval-policy",
             "never",
             ...(session ? ["--session-id", session] : []),

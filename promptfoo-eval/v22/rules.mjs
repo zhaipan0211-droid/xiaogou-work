@@ -74,7 +74,7 @@ export function measure(q, r) {
   const text = clean(visible(r)),
     calls = r.trace.flatMap((t) => t.calls),
     ok = (c) => c.v && !c.v.error;
-  const cal = calls.filter((c) => c.name === "yunfan_check" && ok(c));
+  const cal = calls.filter((c) => c.name === "xiaogou_check" && ok(c));
   const due =
     cal.some(
       (c) =>

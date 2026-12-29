@@ -7,9 +7,9 @@ import { hash, summarize } from "./history.mjs";
 import { plan as checks } from "../v22/rules.mjs";
 
 export function fingerprint(version) {
-  const root = path.resolve(base, "../Yunfan-Work-" + version + "/运行版");
+  const root = path.resolve(base, "../Xiaogou-Work-" + version + "/运行版");
   const files = ["system-prompt.md"];
-  for (const sub of ["home/skills", "plugins/yunfan-write-guard"]) {
+  for (const sub of ["home/skills", "plugins/xiaogou-write-guard"]) {
     for (const f of fs.readdirSync(root + "/" + sub, { recursive: true }))
       if (/\.(md|js|json|mjs)$/.test(f)) files.push(sub + "/" + f);
   }
@@ -69,9 +69,9 @@ export async function runCLI(dir, p) {
   save(dir + "/config.json", config(plan, dir));
   const env = {
     ...process.env,
-    YUNFAN_EVAL_BATCH: dir,
-    YUNFAN_EVAL_RUNTIME: plan.version,
-    YUNFAN_JUDGE_MODEL: plan.judge,
+    XIAOGOU_EVAL_BATCH: dir,
+    XIAOGOU_EVAL_RUNTIME: plan.version,
+    XIAOGOU_JUDGE_MODEL: plan.judge,
     PROMPTFOO_CONFIG_DIR: dir + "/store",
     PROMPTFOO_DISABLE_TELEMETRY: "1",
     PROMPTFOO_DISABLE_UPDATE: "1",

@@ -14,7 +14,7 @@ try {
   const dates = r.trace
     .flatMap((t) =>
       t.calls
-        .filter((c) => c.name === "yunfan_check")
+        .filter((c) => c.name === "xiaogou_check")
         .map((c) => c.v?.工作日历?.提前量?.参考最晚申请日),
     )
     .filter(Boolean);

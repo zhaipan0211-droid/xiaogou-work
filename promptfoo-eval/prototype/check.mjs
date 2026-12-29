@@ -1,4 +1,4 @@
-import { chromium } from "../../Yunfan-Work-3.1/运行版/node_modules/playwright-core/index.mjs";
+import { chromium } from "../../Xiaogou-Work-3.1/运行版/node_modules/playwright-core/index.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const shots = new URL("./验收/", import.meta.url);

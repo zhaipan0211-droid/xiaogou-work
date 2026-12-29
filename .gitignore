@@ -1,4 +1,4 @@
-**/yunfan.env
+**/xiaogou.env
 **/.env
 **/.env.*
 !**/.env.example
@@ -15,23 +15,23 @@
 **/.verify-home/
 
 # Public source distribution. Only static skill definitions and profile templates.
-!Yunfan-Work-*/运行版/home/
-Yunfan-Work-*/运行版/home/*
-!Yunfan-Work-*/运行版/home/skills/
-Yunfan-Work-*/运行版/home/skills/**/*
-!Yunfan-Work-*/运行版/home/skills/*/
-!Yunfan-Work-*/运行版/home/skills/*/SKILL.md
-!Yunfan-Work-*/运行版/home/profiles/
-Yunfan-Work-*/运行版/home/profiles/*
-!Yunfan-Work-*/运行版/home/profiles/yunfan/
-!Yunfan-Work-*/运行版/home/profiles/desktop/
-Yunfan-Work-*/运行版/home/profiles/*/*
-!Yunfan-Work-*/运行版/home/profiles/*/cordis.yml
-!Yunfan-Work-*/运行版/home/profiles/*/cordis.patch.yml
-!Yunfan-Work-*/运行版/home/profiles/*/package.json
+!Xiaogou-Work-*/运行版/home/
+Xiaogou-Work-*/运行版/home/*
+!Xiaogou-Work-*/运行版/home/skills/
+Xiaogou-Work-*/运行版/home/skills/**/*
+!Xiaogou-Work-*/运行版/home/skills/*/
+!Xiaogou-Work-*/运行版/home/skills/*/SKILL.md
+!Xiaogou-Work-*/运行版/home/profiles/
+Xiaogou-Work-*/运行版/home/profiles/*
+!Xiaogou-Work-*/运行版/home/profiles/xiaogou/
+!Xiaogou-Work-*/运行版/home/profiles/desktop/
+Xiaogou-Work-*/运行版/home/profiles/*/*
+!Xiaogou-Work-*/运行版/home/profiles/*/cordis.yml
+!Xiaogou-Work-*/运行版/home/profiles/*/cordis.patch.yml
+!Xiaogou-Work-*/运行版/home/profiles/*/package.json
 **/plugins/.v2-original-link
 **/plugins/.setup.*
-**/yunfan.env.*
+**/xiaogou.env.*
 **/*.env
 **/*.env.bak*
 **/*.pem
@@ -60,10 +60,10 @@ Yunfan-Work-*/运行版/home/profiles/*/*
 /项目资料/
 /核验记录/
 /进度.md
-/Yunfan-Work-2.0/Yunfan-Work-Standard/
-/Yunfan-Work-2.0/screens/
-/Yunfan-Work-2.0/SHA256SUMS
-/Yunfan-Work-2.0/reference/organization.json
+/Xiaogou-Work-2.0/Xiaogou-Work-Standard/
+/Xiaogou-Work-2.0/screens/
+/Xiaogou-Work-2.0/SHA256SUMS
+/Xiaogou-Work-2.0/reference/organization.json
 /promptfoo-eval/QA-*/
 /promptfoo-eval/报告/
 /promptfoo-eval/迭代审核/
@@ -74,13 +74,14 @@ Yunfan-Work-*/运行版/home/profiles/*/*
 /promptfoo-eval/v22/工作日历与评测审核.html
 
 # Legacy classroom endpoints, private source docs and local dependency links.
-/Yunfan-Work-1.0/
+/*-Work-1.0/
 /启动*Work.command
-/Yunfan-Work-2.0/PRD.md
+/Xiaogou-Work-2.0/PRD.md
 **/plugins/weknora
 **/node_modules
-**/yunfan.env*
-**/yunfan*.bak
+**/*.env*
+!**/.env.example
+**/*.bak
 **/home/profiles/*/node_modules
 # Standalone prototype bundles contain local replay results.
 /promptfoo-eval/*评测工作台-交互原型.html

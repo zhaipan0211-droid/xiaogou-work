@@ -5,7 +5,7 @@ from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from itertools import islice
 base=Path(__file__).resolve().parents[1]
-deps=base.parent/'Yunfan-Work-1.0/.runtime/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/python/lib/python3.12/site-packages'
+deps=base.parent/'Xiaogou-Work-1.0/.runtime/DeepSeek Harness.app/Contents/Resources/runtime/primary-runtime/dependencies/python/lib/python3.12/site-packages'
 sys.path.append(str(deps))
 from dateutil.rrule import rrulestr
 batch=Path(sys.argv[1]).resolve()

@@ -4,8 +4,8 @@ import fs from "node:fs";
 import { base, read, qs } from "../source.mjs";
 import { measure, visible, weekly } from "../rules.mjs";
 import { follow } from "../follow.mjs";
-import { stats } from "../../../Yunfan-Work-3.0/运行版/plugins/yunfan-write-guard/export.js";
-import { calculate } from "../../../Yunfan-Work-3.0/运行版/plugins/yunfan-write-guard/office.js";
+import { stats } from "../../../Xiaogou-Work-3.0/运行版/plugins/xiaogou-write-guard/export.js";
+import { calculate } from "../../../Xiaogou-Work-3.0/运行版/plugins/xiaogou-write-guard/office.js";
 const name = "batch-v22-Zu82uY";
 const dest = base + "报告/" + name + "/错误归因/";
 const raw = JSON.parse(read(base + ".runs/" + name + "/result.json")).results
@@ -134,7 +134,7 @@ for (const [i, t] of traces.entries()) {
     continue;
   if (
     /2027-01-14/.test(visible(t)) &&
-    calls(t, "yunfan_check").some(
+    calls(t, "xiaogou_check").some(
       (x) => x.a.end_date === "2026-12-15" && x.a.deadline_days === 30,
     )
   )

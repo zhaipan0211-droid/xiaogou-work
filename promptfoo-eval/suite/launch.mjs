@@ -15,7 +15,7 @@ const env = {
   PROMPTFOO_DISABLE_UPDATE: "1",
   PROMPTFOO_DISABLE_SHARING: "1",
   PROMPTFOO_DISABLE_REMOTE_GENERATION: "1",
-  YUNFAN_EVAL_BATCH: batch,
+  XIAOGOU_EVAL_BATCH: batch,
 };
 const args = [
   "eval",

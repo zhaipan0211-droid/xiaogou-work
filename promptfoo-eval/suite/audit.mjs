@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import Zip from "../../Yunfan-Work-3.0/运行版/node_modules/jszip/lib/index.js";
+import Zip from "../../Xiaogou-Work-3.0/运行版/node_modules/jszip/lib/index.js";
 export async function auditFiles(run) {
   let dir = run + "/work/小狗Work产出",
     res = [];
@@ -62,7 +62,7 @@ export function trimTool(c) {
     v = v.results?.map((x) => [x.knowledge_id, x.title]);
   if (k === "weknora_read_document")
     v = v.title + " " + v.content?.slice(0, 150);
-  if (k === "yunfan_check")
+  if (k === "xiaogou_check")
     v = {
       今天: v.今天,
       期间: v.期间,

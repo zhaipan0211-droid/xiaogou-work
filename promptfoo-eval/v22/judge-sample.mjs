@@ -2,7 +2,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { base, bank, read, save } from "./source.mjs";
+import { base, archiveNames, read, save } from "./source.mjs";
 import { grade, judgeModel } from "./grade.mjs";
 import { plan } from "./rules.mjs";
 
@@ -10,7 +10,7 @@ export async function sample(batch, id, round, ask) {
   const dir = path.resolve(base, batch);
   assert.equal(path.dirname(dir), path.resolve(base, ".runs"));
   const frozen = read(dir + "/评测集.jsonl");
-  assert.equal(frozen, read(bank + "/评测集.jsonl"), "题库与原记录不一致");
+  archiveNames(frozen);
   const q = frozen.trim().split("\n").map(JSON.parse).find(q => q.id === id);
   assert(q && plan(q).some(c => c.judge), "请选择需要语义评审的题目");
   const rows = JSON.parse(read(dir + "/result.json")).results.results;

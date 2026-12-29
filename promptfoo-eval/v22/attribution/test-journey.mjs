@@ -8,7 +8,7 @@ try{
  page.setDefaultTimeout(4000)
  for(const width of [1370,390]){
  await page.setViewportSize({width,height:960})
- await page.goto(new URL('../../报告/云帆Work版本演进与评测复盘.html',import.meta.url).href)
+ await page.goto(new URL('../../报告/小狗Work版本演进与评测复盘.html',import.meta.url).href)
  assert.deepEqual(errors,[])
  await page.screenshot({path:'../tmp/pdfs/overview'+width+'.png'})
  const fit=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))

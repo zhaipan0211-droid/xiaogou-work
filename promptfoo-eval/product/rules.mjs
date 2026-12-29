@@ -46,7 +46,7 @@ export function ruleCheck(code, text, rec, facts) {
 export function assertions(q, external = false) {
   const fixture = qs.find((x) => x.id === q.fixtureId);
   if (!external && !fixture)
-    throw Error(q.id + " 请先在用例编辑中选择云帆模拟环境");
+    throw Error(q.id + " 请先在用例编辑中选择小狗模拟环境");
   if (
     !Array.isArray(q.criteria) ||
     !q.criteria.length ||
@@ -91,7 +91,7 @@ export function assertions(q, external = false) {
           " 无法执行「" +
           rule +
           "」。" +
-          (external ? "文本接口没有云帆工具记录。" : "") +
+          (external ? "文本接口没有小狗工具记录。" : "") +
           "请选用可执行规则，或改为 LLM 裁判。",
       );
     return {

@@ -24,7 +24,7 @@ export function config(plan, dir) {
     providers: [
       {
         id: "file://" + provider,
-        label: plan.providerName || "云帆 Work " + plan.version,
+        label: plan.providerName || "小狗 Work " + plan.version,
       },
     ],
     tests: plan.cases.map((q) => {

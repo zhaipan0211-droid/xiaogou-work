@@ -1,8 +1,8 @@
-# 云帆 Work 前端：挂上云帆品牌，关掉面向开发者的入口
+# 小狗 Work 前端：挂上小狗品牌，关掉面向开发者的入口
 - insert:
     - id: yunfan-brand
       name: dsh-yunfan-brand
-# 官方品牌（鲸鱼 + DeepSeek Harness 字样）换成云帆
+# 官方品牌（鲸鱼 + DeepSeek Harness 字样）换成小狗
 - id: ui-brand-official
   name: '@deepseek-ai/dsh-client-ui-brand-official'
   disabled: true

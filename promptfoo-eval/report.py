@@ -112,7 +112,7 @@ template=(here/'report.template.html').read_text().replace('__JUDGE_LABEL__',jud
 if v22:
  template=enrich(template,result,batch,outdir,makecsv)
 htmlout=template.replace('REPORT_DATA',json.dumps(result,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
-(outdir/'云帆三轮评测.html').write_text(htmlout)
+(outdir/'小狗三轮评测.html').write_text(htmlout)
 print(eid,dict(counts))
 print('通过次数分布',collections.Counter(passed(t) for t in data.values() if all(t['runs'])))
 print('高频未过项',scores.most_common(10))

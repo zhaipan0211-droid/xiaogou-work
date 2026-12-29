@@ -57,7 +57,7 @@ try {
   await p.waitForSelector("dialog[open]");
   await p.click("dialog[open] [data-a=close]");
   await home();
-  await p.fill("#omniInput", "云帆");
+  await p.fill("#omniInput", "小狗");
   await p.locator("[data-a=dashAgent]").first().click();
   assert.equal(await p.locator(".foundAgent").count(), 1);
   await home();

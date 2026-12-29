@@ -16,7 +16,7 @@ def main():
  pat=rb"(?m)^AIHUBMIX_API_KEY=([^\r\n]*)"
  values=re.findall(pat,old)
  if len(values)!=1:stop("配置格式异常，没有修改。")
- dialog='''display dialog "请粘贴新的 AIHubMix API Key。只更新云帆 Work 3.0 和配套评测。将向 AIHubMix 发送一次简短测试，验证成功后保存。其他平台请点取消。" default answer "" with hidden answer buttons {"取消","验证并更换"} default button "验证并更换" cancel button "取消" with title "云帆 Work 3.0 · 更换模型密钥"
+ dialog='''display dialog "请粘贴新的 AIHubMix API Key。只更新小狗 Work 3.0 和配套评测。将向 AIHubMix 发送一次简短测试，验证成功后保存。其他平台请点取消。" default answer "" with hidden answer buttons {"取消","验证并更换"} default button "验证并更换" cancel button "取消" with title "小狗 Work 3.0 · 更换模型密钥"
 return text returned of result'''
  result=subprocess.run(['/usr/bin/osascript','-e',dialog],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
  if result.returncode:stop("已取消，原配置未变。" if b'-128' in result.stderr else "本机输入框未能打开，原配置未变。")

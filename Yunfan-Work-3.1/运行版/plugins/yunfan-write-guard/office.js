@@ -113,11 +113,11 @@ export function review(exec) {
   const args = exec.arguments || {}
   const end = '允许一次将立即写入 OA。如需修改，请先拒绝，再说明改动。'
   if (exec.name.endsWith('withdraw_application')) {
-    return ['云帆 OA · 撤回申请','单号　' + clean(args.application_no || '未提供'),'原因　' + clean(args.reason || '未填写'), end].join('\n')
+    return ['小狗 OA · 撤回申请','单号　' + clean(args.application_no || '未提供'),'原因　' + clean(args.reason || '未填写'), end].join('\n')
   }
   const {form_code:code, data} = args
   const title = Object.hasOwn(names,code) ? names[code] : clean(code || '申请')
-  const rows = ['云帆 OA · 提交' + title]
+  const rows = ['小狗 OA · 提交' + title]
   if (!data || typeof data !== 'object') return rows.concat('参数异常，请拒绝并核对申请内容。').join('\n')
   try {
     if(code==='DISCOUNT') rows.push('成交价　¥ '+discount(data).toLocaleString('zh-CN',{minimumFractionDigits:2}))

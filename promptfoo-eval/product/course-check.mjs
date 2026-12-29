@@ -70,7 +70,7 @@ try {
   await p.emulateMedia({ media: "print" });
   assert.equal(await p.locator("td .paperScore:visible").count(), 21);
   await p.pdf({
-    path: out + "Meridian-云帆3.1-评测报告.pdf",
+    path: out + "Meridian-小狗3.1-评测报告.pdf",
     format: "A4",
     printBackground: true,
   });

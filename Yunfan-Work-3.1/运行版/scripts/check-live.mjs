@@ -50,7 +50,7 @@ try{
      await p.waitForTimeout(2000)
      const t=await p.locator('body').innerText()
      if(/600/.test(t)&&/2025/.test(t)&&/已完成|查询完成|已查询/.test(t)){
-       console.log('model returned amount & source',t.match(/云帆 OA ?\d+ ?次/)?.[0],t.match(/知识库 ?\d+ ?次/)?.[0]);break
+       console.log('model returned amount & source',t.match(/小狗 OA ?\d+ ?次/)?.[0],t.match(/知识库 ?\d+ ?次/)?.[0]);break
      }
      if(i===59||/调用失败|请求出错|余额不足|请求失败/.test(t)){console.log('check response',t.slice(-360).replace(/[a-zA-Z0-9_-]{16,}/g,'…'));process.exitCode=1;break}
    }

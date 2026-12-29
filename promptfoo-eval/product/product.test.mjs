@@ -12,7 +12,7 @@ const reply = (content) => ({
 });
 test("原始题库 500 条判据均能匹配", () => {
   const bank = JSON.parse(
-    read(base + "云帆评测工作台-交互原型.html")
+    read(base + "小狗评测工作台-交互原型.html")
       .split('id="data">')[1]
       .split("</script>")[0],
   ).versions[1];

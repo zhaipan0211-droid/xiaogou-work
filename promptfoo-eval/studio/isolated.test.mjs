@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { base } from "../v22/source.mjs";
 import { evaluateCase } from "./worker.mjs";
 import { design } from "./design.mjs";
-test("新题经云帆隔离执行器和离线模型完成，标准答案不进入被测请求", async () => {
+test("新题经小狗隔离执行器和离线模型完成，标准答案不进入被测请求", async () => {
   const root = fs.mkdtempSync(base + ".runs/studio-isolated-");
   const d = await design(
     "制度问答",

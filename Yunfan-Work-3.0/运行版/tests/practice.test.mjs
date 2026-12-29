@@ -7,7 +7,7 @@ import {allowed} from '../plugins/yunfan-write-guard/scope.js'
 import {apply} from '../plugins/yunfan-write-guard/index.js'
 const forms=JSON.parse(readFileSync('../reference/forms.json'))
 const trip={application_no:'TR-20261201-100',status:'已通过',form_code:'TRIP',data:{start_date:'2026-12-08',end_date:'2026-12-10'}}
-const item=(type,amount,day,index)=>({type,amount,date:'2026-12-'+day,invoice_no:'SIM'+index,invoice_title:'云帆科技有限公司'})
+const item=(type,amount,day,index)=>({type,amount,date:'2026-12-'+day,invoice_no:'SIM'+index,invoice_title:'小狗科技有限公司'})
 const d={trip_no:trip.application_no,items:[item('城市间交通',670,'08',1),item('城市间交通',670,'10',2),{...item('住宿',1180,'10',3),nights:2},item('市内交通',86,'08',4),item('市内交通',124,'09',5)]}
 test('B05 五笔费用按票计算，缺票、重复、交通超限均不放行',()=>{
  const total=(items)=>checkExpense({...d,items},trip,[],6,'2026-12-14')

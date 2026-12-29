@@ -270,7 +270,7 @@ export async function capture(q, run, localTest) {
         if (error || (!waiting && code !== 0) || last === rec.trace.length)
           throw Error(
             error ||
-              "云帆未正常完成 " +
+              "小狗未正常完成 " +
                 stderr
                   .split("\n")
                   .filter((x) => !x.includes("codesign_util"))

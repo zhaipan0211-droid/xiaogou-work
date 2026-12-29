@@ -5,16 +5,16 @@ S.probes ??= [];
 const builtIn = [
   {
     id: "yf31",
-    name: "云帆 Work",
+    name: "小狗 Work",
     version: "3.1",
-    owner: "云帆团队",
+    owner: "小狗团队",
     kind: "内置运行版",
   },
   {
     id: "yf30",
-    name: "云帆 Work",
+    name: "小狗 Work",
     version: "3.0",
-    owner: "云帆团队",
+    owner: "小狗团队",
     kind: "内置运行版",
   },
 ];

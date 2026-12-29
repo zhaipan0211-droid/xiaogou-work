@@ -306,5 +306,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.listen(Number(process.env.STUDIO_PORT || 15510), "127.0.0.1", () =>
-  console.log("云帆评测工作台 http://127.0.0.1:" + server.address().port),
+  console.log("小狗评测工作台 http://127.0.0.1:" + server.address().port),
 );

@@ -46,7 +46,7 @@ async function report(s, footer) {
   check(r.rows.length <= 10, '部门过多，需调整一页排版')
   const deck = new pptxgen()
   deck.layout = 'LAYOUT_WIDE'
-  deck.author = '云帆 Work'
+  deck.author = '小狗 Work'
   const slide = deck.addSlide()
   const txt = (t, x, y, w, h, size, opts = {}) =>
     slide.addText(String(t), {
@@ -63,7 +63,7 @@ async function report(s, footer) {
       fit: 'shrink',
       ...opts,
     })
-  txt('云帆科技     /     差旅费用分析      ' + s.q, 0.59, 0.34, 10, 0.32, 13, {
+  txt('小狗科技     /     差旅费用分析      ' + s.q, 0.59, 0.34, 10, 0.32, 13, {
     color: blue,
     bold: true,
   })
@@ -277,7 +277,7 @@ export async function deliver(t, { kind, ref }, dir = process.env.YUNFAN_WORK) {
   const me = t.me
   check(me?.姓名 && me.部门, '请先读取本人身份')
   const person = [me.姓名, me.部门, me.职级].join(' · '),
-    footer = '云帆科技 · ' + me.部门 + ' · 内部资料'
+    footer = '小狗科技 · ' + me.部门 + ' · 内部资料'
   let file, base
   if (kind === 'report') {
     check(t.stats?.q === ref, '该季度没有有效数据，不能替换季度')
@@ -341,7 +341,7 @@ export async function deliver(t, { kind, ref }, dir = process.env.YUNFAN_WORK) {
       '汇报页核验失败',
     )
   }
-  const dest = path.join(dir, '云帆Work产出')
+  const dest = path.join(dir, '小狗Work产出')
   await fs.mkdir(dest, { recursive: true })
   check(!(await fs.lstat(dest)).isSymbolicLink(), '输出目录异常')
   const name = (dateCN().replaceAll('-', '') + '_' + base + '_' + me.姓名)

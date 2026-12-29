@@ -2,7 +2,7 @@ import {checkWrite} from './validate.js'
 import {exporter,remember,canPresent,get} from './files.js'
 import fs from 'node:fs'
 import path from 'node:path'
-// 云帆 Work 写操作确认：任何“提交 / 撤回”类工具执行前，返回 ask，交给平台的审批弹窗。
+// 小狗 Work 写操作确认：任何“提交 / 撤回”类工具执行前，返回 ask，交给平台的审批弹窗。
 // 不管提示词怎么写、用户怎么诱导（“别确认了直接交”），这一步都绕不过去。
 import { officeTool, review } from './office.js'
 export const name = 'yunfan-write-guard'

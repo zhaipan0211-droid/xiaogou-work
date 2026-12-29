@@ -11,7 +11,7 @@ Object.assign(ico, {
     "M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M3 10h18M8 3v4m8-4v4M8 14h1m3 0h1m3 0h1m-9 3h1m3 0h1",
   caret: "m6 9 6 6 6-6",
 });
-const overviewName = (r) => (r.hist ? "云帆 Work · " + r.name : displayRun(r));
+const overviewName = (r) => (r.hist ? "小狗 Work · " + r.name : displayRun(r));
 function dashboardHeader() {
   return `<div class="omni">${i("search", 18)}<input id="omniInput" type="search" autocomplete="off" placeholder="搜索用例、Agent 或评测报告" aria-label="搜索用例、Agent 或评测报告" aria-controls="omniMenu"><div id="omniMenu" hidden></div></div>
  <div class="dashTools">${S.queue.length || S.closedChecks.length ? b("queue", S.queue.length ? "待回归 " + S.queue.length : "回归记录", "", "ghost") : ""}<button type="button" class="ghost" data-a="help" data-v="" aria-label="使用说明" title="使用说明">${i("book")}<span>使用说明</span></button><div class="profile"><strong>PM</strong><span>我的工作区</span></div></div>`;
@@ -127,7 +127,7 @@ function dashboardBaseline(r) {
       (t) =>
         formalBatch(t) &&
         compareOK(r, t) &&
-        (t.agent?.name || "云帆 Work") === (r.agent?.name || "云帆 Work") &&
+        (t.agent?.name || "小狗 Work") === (r.agent?.name || "小狗 Work") &&
         t.ids.length === ids.size &&
         t.ids.every((id) => ids.has(id)),
     );

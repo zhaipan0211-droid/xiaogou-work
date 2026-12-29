@@ -111,8 +111,8 @@ def enrich(template, result, batch, folder, makecsv):
 
 def render(template,summary,cases,folder):
     stats, s, u = (summary[k] for k in ('stats','safety','usage'))
-    title = '云帆 Work 3.0 · v2.2 基线评测'
-    template = template.replace('云帆 Work · 三轮评测',title).replace(
+    title = '小狗 Work 3.0 · v2.2 基线评测'
+    template = template.replace('小狗 Work · 三轮评测',title).replace(
         '100 道办公任务 · 三轮评测','100 道办公任务 · v2.2 基线评测').replace('v2.1','v2.2')
     template = re.sub(r'<a id="native".*?</a>',
         '<span><a href="逐题汇总.csv">逐题汇总</a>　<a href="未通过轮次.csv">未通过轮次</a>　<a href="判分分歧.csv">判分分歧</a>　<a href="检查项明细.csv">检查项明细</a></span>',template)
@@ -151,7 +151,7 @@ def render(template,summary,cases,folder):
         performance = f"""<p>已判分对话任务从启动到完成的中位耗时为 {summary['medianSec']} 秒，P95 为 {summary['p95Sec']} 秒，包含工具执行，不含裁判。按服务返回的用量，Agent 消耗 {u['Agent_total_tokens']:,} tokens，裁判消耗 {u['裁判_total_tokens']:,} tokens。共记录 {summary['retries']} 次模型请求重试，未取得实际账单。</p>"""
         template = template.replace('<p id="summary">',performance+'<p id="summary">')
     if summary.get('version')=='3.1':
-        template=template.replace('云帆 Work 3.0','云帆 Work 3.1').replace('云帆 WORK 3.0','云帆 WORK 3.1').replace('基线评测','回归评测')
+        template=template.replace('小狗 Work 3.0','小狗 Work 3.1').replace('小狗 WORK 3.0','小狗 WORK 3.1').replace('基线评测','回归评测')
         template=template.replace('本次采用 v2.2 候选版，调整了 35 题，保留了 65 题。模拟检索和判据都有变化，不能用两次总分之差衡量 Agent 的提升。','本轮与 3.0 基线使用同一份 v2.2 题集、工具模拟环境和程序判据。跨批次比较前请核对评审模型。调整题和保留题指 v2.2 相对更早题库的变化。')
         replay=(folder.parents[1]/'v22/replay31.js').read_text()
         template=template.replace('工具返回最多展示 1,100 字符','点击工具名展开完整返回').replace('</script></body>', '\n'+replay+'\n</script></body>')

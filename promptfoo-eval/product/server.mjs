@@ -33,8 +33,8 @@ function boot() {
   return { ...context.db, results };
 }
 const reports = new Set([
-  "云帆Work版本演进与评测复盘.html",
-  ...["查看执行过程", "云帆三轮评测", "3.0与3.1同题对比", "题目与判分标准"].map(
+  "小狗Work版本演进与评测复盘.html",
+  ...["查看执行过程", "小狗三轮评测", "3.0与3.1同题对比", "题目与判分标准"].map(
     (t) => "batch-v22-v31-6cHdK1/" + t + ".html",
   ),
 ]);
@@ -64,7 +64,7 @@ const server = http.createServer(async (req, res) => {
       if (path === "/api/health")
         return respond({ app: "yunfan-workbench", version: 1 });
       if (path === "/") {
-        const html = read(base + "云帆评测工作台-交互原型.html");
+        const html = read(base + "小狗评测工作台-交互原型.html");
         const state = JSON.stringify(boot()).replaceAll("<", "\\u003c");
         return respond(
           html.replace(

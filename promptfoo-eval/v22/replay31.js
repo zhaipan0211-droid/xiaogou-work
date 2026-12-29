@@ -29,7 +29,7 @@ detail=function(id,k){
  const log=document.createElement('section')
  log.id='replay'
  log.innerHTML='<div class="line"><h3>执行过程 · '+r.events.length+' 步</h3><button id="goGrade">跳到逐项判分 ↓</button></div>'+
- r.events.map((e,i)=>'<div class="timeline"><b style="color:#1955a6">第 '+(i+1)+' 步　'+(e.at/1000).toFixed(1)+' 秒</b>'+(e.t?.trim()?'<pre><b>云帆</b>　'+esc(e.t)+'</pre>':'')+
+ r.events.map((e,i)=>'<div class="timeline"><b style="color:#1955a6">第 '+(i+1)+' 步　'+(e.at/1000).toFixed(1)+' 秒</b>'+(e.t?.trim()?'<pre><b>小狗</b>　'+esc(e.t)+'</pre>':'')+
  e.calls.map(c=>'<details style="margin:7px 0"><summary class="break">'+esc(c.tool)+(c.err?' · 返回异常':'')+'</summary><b>输入参数</b><pre>'+esc(showValue(c.arg))+'</pre><b>工具返回</b><pre>'+esc(showValue(c.ret))+'</pre></details>').join('')+
  (e.follow?'<p class="note"><b>模拟用户</b>　'+esc(e.follow)+'</p>':'')+'</div>').join('')
  const checks=box.querySelector('h3')

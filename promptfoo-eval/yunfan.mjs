@@ -19,7 +19,7 @@ function prepare() {
   const home = path.join(run,'home'), work = path.join(run,'work');
   const profile = path.join(home,'profiles/yunfan');
   mkdir(profile);
-  mkdir(path.join(work,'云帆Work产出'));
+  mkdir(path.join(work,'小狗Work产出'));
   fs.symlinkSync(path.join(runtime,'home/skills'),path.join(home,'skills'),'dir');
   fs.symlinkSync(path.join(src,'node_modules'),path.join(profile,'node_modules'),'dir');
   fs.copyFileSync(path.join(src,'cordis.yml'),path.join(profile,'cordis.yml'));
@@ -32,11 +32,11 @@ function prepare() {
       if(!section.startsWith('- id: preset-standard')) return section;
       // Headless mounts tools at the top level. Mount the same office allowlist there.
       const scope=section.match(/      - id: yunfan-office-scope\n        name: dsh-yunfan-write-guard\/scope\n/);
-      if(!scope) throw Error('找不到云帆工具限制');
+      if(!scope) throw Error('找不到小狗工具限制');
       return '- insert:\n'+scope[0].replace(/^  /gm,'');
     }).join('');
   for (const required of ['system-prompt','agent-default-model','yunfan-office-scope','mcp-yunfan-oa','weknora']) {
-    if (!config.includes('id: '+required)) throw Error('云帆配置缺少 '+required);
+    if (!config.includes('id: '+required)) throw Error('小狗配置缺少 '+required);
   }
   fs.writeFileSync(path.join(profile,'package.json'), JSON.stringify(pkg));
   fs.writeFileSync(path.join(profile,'cordis.patch.yml'),config);
@@ -49,7 +49,7 @@ export async function callAgent(question,check=false) {
   const env = {TZ:'Asia/Shanghai',DSH_HOME:home,YUNFAN_WORK:work,YUNFAN_READ_ONLY:'1'};
   for(const k of ['HOME','PATH','TMPDIR','LANG','USER','SHELL']) if(process.env[k]) env[k]=process.env[k];
   for(const k of ['AIHUBMIX_API_KEY','YUNFAN_OA_KEY','YUNFAN_KB_KEY','YUNFAN_KB_URL','YUNFAN_OA_URL']) {
-    if(!values[k]) throw Error('缺少云帆配置 '+k);
+    if(!values[k]) throw Error('缺少小狗配置 '+k);
     env[k]=values[k];
   }
   for(const k of ['NO_PROXY','no_proxy']) if(values[k]) env[k]=values[k];
@@ -65,12 +65,12 @@ export async function callAgent(question,check=false) {
     child.stdin.end(check?'':question);
   });
   const detail=redact(stderr).split('\n').filter(x=>!x.includes('codesign_util.cc')).join('\n').trim();
-  if(error) throw Error((error.killed?'云帆运行超时': '云帆启动或调用失败')+' '+detail.slice(0,600));
+  if(error) throw Error((error.killed?'小狗运行超时': '小狗启动或调用失败')+' '+detail.slice(0,600));
   if(check) return {configured: ['yunfan-office-scope','yunfan-write-guard','deepseek-v4.1-flash','yunfan_oa','dsh-headless','weknora'].filter(k=>stdout.includes(k)),detail:detail.slice(0,350)};
   const audit=path.join(home,'audit.jsonl');
   const calls=fs.existsSync(audit)?read(audit).trim().split('\n').filter(Boolean).map(line=>JSON.parse(line)):[];
   const output=redact(stdout.trim());
-  if(!output) throw Error('云帆未返回文本 '+detail.slice(0,300));
+  if(!output) throw Error('小狗未返回文本 '+detail.slice(0,300));
   return {output,metadata:{run:path.basename(run),calls,readOnly:true}};
 }
 

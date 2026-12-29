@@ -5,7 +5,7 @@ import json,csv,html,re,os
 os.chdir(Path(__file__).resolve().parent)
 batch=Path('.runs/batch-ZSdyOl')
 folder=Path('报告')/batch.name
-report=folder/'云帆三轮评测.html'
+report=folder/'小狗三轮评测.html'
 text=report.read_text()
 cases=json.loads(text.split('id="data"')[1].split('>',1)[1].split('</script>')[0])
 assert cases['batch']==batch.name and cases['stats']['final']

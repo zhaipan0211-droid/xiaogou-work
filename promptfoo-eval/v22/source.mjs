@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import {createHash} from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 export const base = fileURLToPath(new URL("../", import.meta.url));
@@ -23,3 +24,17 @@ export const isUI = (n) => [93, 94].includes(n);
 export const files = (dir) => fs.readdirSync(dir);
 export const save = (p, v) =>
   fs.writeFileSync(p, JSON.stringify(v, null, 2), { mode: 0o600 });
+
+// Only the exact pre-rename snapshot may use the previous display name.
+// Never rewrite disk evidence or accept changes to questions or grading criteria.
+export function archiveNames(frozen) {
+  const current=read(path.join(bank,"评测集.jsonl"))
+  if (current === frozen) return value => value
+  const hash=createHash("sha256").update(frozen).digest("hex")
+  if (hash === "3caa770bf462b7980a15c3394b00f4070249828e58ca062373d30c260236ac9c") {
+    const previous=JSON.parse(frozen.split("\n")[0]).context.version.split(" Work")[0]
+    const normalize=value=>value.replaceAll(previous,"小狗")
+    if (normalize(frozen) === current) return normalize
+  }
+  throw Error("题库与原记录不一致")
+}

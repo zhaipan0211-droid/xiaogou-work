@@ -1,4 +1,4 @@
-# 云帆 Work · Synora
+# 小狗 Work · Synora
 
 面向中文办公流程的 Agent 项目。工作台支持制度问答、出差申请、差旅报销、请假、审批进度查询、撤回和费用分析。仓库同时包含用于复现业务分支的 Promptfoo 评测工具。
 
@@ -21,9 +21,11 @@ node "Yunfan-Work-3.1/运行版/scripts/sync-prompt.mjs" --check
 
 1. 单独安装 DeepSeek Harness **0.3.0-rc.1**。如果安装在 `/Applications/DeepSeek Harness.app`，运行 `node setup.mjs` 即可创建本地链接。也可将应用放在 `Yunfan-Work-1.0/.runtime/DeepSeek Harness.app`。仓库不分发第三方应用。
 2. 将 [空白配置模板](config.example) 复制为 `Yunfan-Work-3.0/运行版/yunfan.env`，填写自己的模型密钥、兼容的 OA 与知识库地址和对应密钥。3.1 优先使用自己运行目录的同名配置，其次读取 3.0 配置。评测工具也会读取 3.0 配置。接口约定见 [模拟业务接口](Yunfan-Work-2.0/reference/interfaces.md)。
-3. 在访达双击 `启动云帆Work-3.1.command`，保留终端窗口。首次启动需要联网安装知识库插件。工作台仅监听本机 3093 端口。按 Control+C 停止服务。
+3. 在访达双击 `启动小狗Work-3.1.command`，保留终端窗口。首次启动需要联网安装知识库插件。工作台仅监听本机 3093 端口。按 Control+C 停止服务。
 
 [工作台用法](Yunfan-Work-3.1/Synora%20使用说明.md) · [工作日历](Yunfan-Work-3.1/工作日历说明.md) · [系统提示词](Yunfan-Work-3.1/运行版/system-prompt.md) · [技能目录](Yunfan-Work-3.1/运行版/home/skills)
+
+工作台显示名称为“小狗 Work”。模拟题使用“小狗科技有限公司”。若本地保留了 `Yunfan-Work-2.0/reference/organization.json`，启动时会按其中的 `company` 核对发票抬头。该文件仅保存在本地，不随仓库发布。请按 OA 的真实主体核实票面信息。
 
 ## 评测
 

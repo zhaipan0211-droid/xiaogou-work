@@ -1,7 +1,7 @@
 // Offline verification only. Replay deterministic checks using saved semantic judgments.
 import assert from "node:assert/strict";
 import path from "node:path";
-import { read, base, bank, item, isUI } from "./source.mjs";
+import { read, base, bank, item, isUI, archiveNames } from "./source.mjs";
 import { grade } from "./grade.mjs";
 import { visible } from "./rules.mjs";
 const folder = path.resolve(process.argv[2]);
@@ -15,8 +15,8 @@ if(load("plan.json").version==="3.1"){
  original.providers[0].id="file://../../v22/provider.mjs";
  assert.equal(read(folder+"/system-prompt.md"),read(base+"../Yunfan-Work-3.1/运行版/system-prompt.md"));
 }
-assert.deepEqual(config,original);
-assert.equal(read(folder + "/评测集.jsonl"), read(bank + "/评测集.jsonl"));
+const normalize=archiveNames(read(folder + "/评测集.jsonl"));
+assert.deepEqual(JSON.parse(normalize(JSON.stringify(config))),original);
 const questions = read(folder + "/评测集.jsonl")
   .trim()
   .split("\n")

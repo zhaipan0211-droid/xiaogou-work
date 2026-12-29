@@ -5,7 +5,7 @@
 **/home/
 **/node_modules/
 **/.DS_Store
-**/云帆Work产出/
+**/*Work产出/
 **/私密记录/
 
 **/.runtime/
@@ -75,7 +75,7 @@ Yunfan-Work-*/运行版/home/profiles/*/*
 
 # Legacy classroom endpoints, private source docs and local dependency links.
 /Yunfan-Work-1.0/
-/启动云帆Work.command
+/启动*Work.command
 /Yunfan-Work-2.0/PRD.md
 **/plugins/weknora
 **/node_modules
@@ -83,4 +83,4 @@ Yunfan-Work-*/运行版/home/profiles/*/*
 **/yunfan*.bak
 **/home/profiles/*/node_modules
 # Standalone prototype bundles contain local replay results.
-/promptfoo-eval/云帆评测工作台-交互原型.html
+/promptfoo-eval/*评测工作台-交互原型.html

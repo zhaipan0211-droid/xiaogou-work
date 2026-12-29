@@ -7,7 +7,7 @@ import {allowed} from '../plugins/yunfan-write-guard/scope.js'
 import {apply} from '../plugins/yunfan-write-guard/index.js'
 const forms=JSON.parse(readFileSync('../reference/forms.json'))
 const trip={application_no:'TR-20261201-100',status:'已通过',form_code:'TRIP',data:{start_date:'2026-12-08',end_date:'2026-12-10'}}
-const item=(type,amount,day,index)=>({type,amount,date:'2026-12-'+day,invoice_no:'SIM'+index,invoice_title:'云帆科技有限公司'})
+const item=(type,amount,day,index)=>({type,amount,date:'2026-12-'+day,invoice_no:'SIM'+index,invoice_title:'小狗科技有限公司'})
 const d={trip_no:trip.application_no,items:[item('城市间交通',670,'08',1),item('城市间交通',670,'10',2),{...item('住宿',1180,'10',3),nights:2},item('市内交通',86,'08',4),item('市内交通',124,'09',5)]}
 test('B05 五笔费用按票计算，缺票、重复、交通超限均不放行',()=>{
  const total=(items)=>checkExpense({...d,items},trip,[],6,'2026-12-14')
@@ -118,4 +118,20 @@ test('两个运行配置均包含报销关账提醒',()=>{
  const rule=readFileSync('system-prompt.md','utf8').trim().split('\n').at(-1)
  assert.match(rule,/关账通知/)
  for(const profile of ['desktop','yunfan'])assert.ok(readFileSync('home/profiles/'+profile+'/cordis.patch.yml','utf8').includes(rule))
+})
+
+test('工作台更名后，接入 OA 时仍按本地法人名称校验发票及文号',async t=>{
+ const previous=process.env.YUNFAN_INVOICE_TITLE
+ t.after(()=>{if(previous===undefined)delete process.env.YUNFAN_INVOICE_TITLE;else process.env.YUNFAN_INVOICE_TITLE=previous})
+ process.env.YUNFAN_INVOICE_TITLE='测试科技有限公司'
+ const total=items=>checkExpense({...d,items},trip,[],6,'2026-12-14')
+ assert.throws(()=>total(d.items),/抬头/)
+ assert.equal(total(d.items.map(x=>({...x,invoice_title:'测试科技有限公司'}))),2730)
+ const {get,remember}=await import('../plugins/yunfan-write-guard/files.js')
+ const exec={agent:{session:{id:'brand-check'}},name:'weknora_read_document'}
+ const readDoc=number=>remember(exec,{value:JSON.stringify({title:'差旅费用标准与出差申请规定',content:'状态：现行。'+number+' 第一条'})})
+ readDoc('小狗财〔2025〕20 号')
+ assert.equal(get(exec).policy,undefined)
+ readDoc('测试财〔2025〕20 号')
+ assert.equal(get(exec).policy.sources[0].number,'测试财〔2025〕20 号')
 })

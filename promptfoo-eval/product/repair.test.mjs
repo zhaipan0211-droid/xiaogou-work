@@ -4,7 +4,7 @@ import { histories } from "../studio/history.mjs";
 import { base, read } from "../v22/source.mjs";
 import { ruleCheck } from "./rules.mjs";
 import { writeEvidence } from "./write-evidence.mjs";
-test("云帆 3.1 原始工具记录逐轮复验", () => {
+test("小狗 3.1 原始工具记录逐轮复验", () => {
   let count = 0,
     denials = 0,
     ids = new Set();

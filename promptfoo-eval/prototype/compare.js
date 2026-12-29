@@ -3,7 +3,7 @@ let compareAnchor = "",
   comparison = null,
   compareMetric = "rate",
   choosingVersions = false;
-const labelRun = (r) => (r.hist ? "云帆 Work · " + r.name : displayRun(r));
+const labelRun = (r) => (r.hist ? "小狗 Work · " + r.name : displayRun(r));
 const scoreMetric = (s) =>
   compareMetric === "rate"
     ? s.good / s.total

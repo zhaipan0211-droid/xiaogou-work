@@ -5,7 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 const folder = path.resolve(process.argv[2]);
 const summary = JSON.parse(readFileSync(path.join(folder, "批次摘要.json")));
-const file = pathToFileURL(path.join(folder, "云帆三轮评测.html"));
+const file = pathToFileURL(path.join(folder, "小狗三轮评测.html"));
 const b = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
 try {

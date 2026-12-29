@@ -51,7 +51,7 @@ payload=dict(qs=data,ids=d['ids'],cats=d['cats'],hash=hashlib.sha256((base/'v22/
 s=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
 assert not re.search(r'/Users/|sk-[a-zA-Z0-9_-]{12,}|Bearer [a-zA-Z0-9._-]{10,}|token=\S+',s)
 logo=re.search('<svg.*?</svg>',(base.parent/'yunfan-work-web/index.html').read_text(),re.S)[0]
-dst=report/'云帆Work版本演进与评测复盘.html'
+dst=report/'小狗Work版本演进与评测复盘.html'
 if (here/'journey.html').exists():
  dst.write_text((here/'journey.html').read_text().replace('BRANDICON',logo).replace('DATASET',s))
 print('900 个回答，75 次失败，23 条复核线索',len(s))

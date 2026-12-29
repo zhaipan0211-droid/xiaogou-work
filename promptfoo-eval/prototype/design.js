@@ -101,7 +101,7 @@ function draftOf(title, text) {
     time: stamp(),
   };
 }
-S.draft ||= draftOf("云帆 Work · 差旅办理", demo);
+S.draft ||= draftOf("小狗 Work · 差旅办理", demo);
 const draft = () => S.draft,
   chosen = () => draft().scenes.filter((s) => s.pick === "yes");
 function template(s) {

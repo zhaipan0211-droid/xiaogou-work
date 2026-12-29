@@ -1,5 +1,5 @@
 #!/bin/bash
-# Yunfan Work Standard · macOS
+# Xiaogou Work Standard · macOS
 set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
@@ -17,7 +17,7 @@ if [[ "${YUNFAN_VERIFY:-}" == 1 ]]; then
 fi
 APP="$ROOT/../../Yunfan-Work-1.0/.runtime/DeepSeek Harness.app/Contents"
 DSH="$APP/Resources/runtime/cli/bin/dsh"
-fail() { echo "云帆 Work 启动失败。$1" >&2; exit 1; }
+fail() { echo "小狗 Work 启动失败。$1" >&2; exit 1; }
 [ -x "$DSH" ] && [ -x "$APP/MacOS/DeepSeek Harness" ] || fail '请将 DeepSeek Harness 桌面版安装到「应用程序」。'
 [ "$("$DSH" --version)" = "0.3.0-rc.1" ] || fail '此课堂版本配套 DeepSeek Harness 0.3.0-rc.1，请核对版本。'
 if [ ! -f yunfan.env ]; then
@@ -42,6 +42,12 @@ done < yunfan.env
 for key in AIHUBMIX_API_KEY YUNFAN_OA_URL YUNFAN_OA_KEY YUNFAN_KB_URL YUNFAN_KB_KEY; do
   [ -n "${!key:-}" ] || fail "请在 yunfan.env 中填写 $key。"
 done
+# Local OA legal entity is independent of the product name and mock fixtures.
+unset YUNFAN_INVOICE_TITLE
+if [ -f "$ROOT/../reference/organization.json" ]; then
+  YUNFAN_INVOICE_TITLE=$(node -e 'const name=JSON.parse(require("node:fs").readFileSync(process.argv[1],"utf8")).company; if(typeof name!=="string"||!name.trim())process.exit(1);process.stdout.write(name.trim())' "$ROOT/../reference/organization.json") || fail '请检查本地公司资料中的发票抬头。'
+  export YUNFAN_INVOICE_TITLE
+fi
 plugin="$ROOT/plugins/weknora"
 if [ ! -f "$plugin/dist/index.js" ]; then
   echo '首次启动，正在安装知识库插件…'
@@ -65,7 +71,7 @@ for profile in desktop yunfan; do
   ln -sfn "../../../../../plugins/weknora" "$modules/@wxg-prc-cpg/dsh-weknora"
 done
 workdir="${YUNFAN_WORKDIR:-$ROOT/../工作区/deepseek-harness/default-workspace}"
-mkdir -p "$workdir/云帆Work产出" "$ROOT/.runtime"
+mkdir -p "$workdir/小狗Work产出" "$ROOT/.runtime"
 cd "$workdir"
 export YUNFAN_WORK="$PWD" GIT_CEILING_DIRECTORIES="$ROOT/../工作区"
 case "${1:-}" in

@@ -122,7 +122,7 @@ function estimateReal(d) {
     );
   $("#routeNotice").innerHTML = note(
     [
-      internal ? "内置云帆使用模拟 OA，被测模型经 AIHubMix 调用。" : "",
+      internal ? "内置小狗使用模拟 OA，被测模型经 AIHubMix 调用。" : "",
       external ? "外部 Agent 接收题面，请核对地址并保持页面打开。" : "",
       llm
         ? "LLM 裁判会经 AIHubMix 接收评测材料，可能产生费用。"
@@ -191,7 +191,7 @@ function deskAction(act, v, el) {
     $(".dashFooter [data-a=experience]")?.remove();
     openBox(
       "体验两题回放",
-      `<p>用云帆 Work 3.1 首轮历史输出和原判分，在本机重新运行 Promptfoo 断言。</p><p>Q01　深圳住宿适用哪一档</p><p>Q17　撤回单据前是否取得授权</p>${note("不调用模型，不访问 OA。结果单独标为历史回放，不参与实测对比。")}${b("example", "开始回放", "", "primary")}`,
+      `<p>用小狗 Work 3.1 首轮历史输出和原判分，在本机重新运行 Promptfoo 断言。</p><p>Q01　深圳住宿适用哪一档</p><p>Q17　撤回单据前是否取得授权</p>${note("不调用模型，不访问 OA。结果单独标为历史回放，不参与实测对比。")}${b("example", "开始回放", "", "primary")}`,
     );
   } else if (act === "start" || act === "example") {
     if (job) throw Error("请先等待当前任务完成。");

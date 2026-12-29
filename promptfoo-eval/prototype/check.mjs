@@ -45,7 +45,7 @@ const fit = async (label) =>
   );
 try {
   await page.goto(
-    new URL("../云帆评测工作台-交互原型.html", import.meta.url).href,
+    new URL("../小狗评测工作台-交互原型.html", import.meta.url).href,
   );
   await shot("首页");
   await click("disagree");

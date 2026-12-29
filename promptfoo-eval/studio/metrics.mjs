@@ -109,7 +109,7 @@ export function markdown(run, prev) {
       r.errors,
     ].join(" | ");
   const out = [
-    "# 云帆 Work 评测报告 · " + clean(run.name),
+    "# 小狗 Work 评测报告 · " + clean(run.name),
     "",
     "**" + verdict(run) + "**　" + run.date + "　" + run.kind + "　" + run.id,
     "",

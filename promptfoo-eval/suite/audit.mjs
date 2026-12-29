@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import Zip from "../../Yunfan-Work-3.0/运行版/node_modules/jszip/lib/index.js";
 export async function auditFiles(run) {
-  let dir = run + "/work/云帆Work产出",
+  let dir = run + "/work/小狗Work产出",
     res = [];
   for (let name of fs.readdirSync(dir)) {
     let buf = fs.readFileSync(dir + "/" + name);

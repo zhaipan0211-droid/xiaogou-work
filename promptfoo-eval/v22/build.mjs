@@ -69,13 +69,13 @@ return {pass:g.pass,score:Number(g.pass),reason:g.reason};`,
 });
 assert.equal(tests.length, 100);
 save(base + "v22/suite.config.json", {
-  description: "云帆 Work 3.0 · 课件复核版 v2.2 · 候选版",
+  description: "小狗 Work 3.0 · 课件复核版 v2.2 · 候选版",
   sharing: false,
   prompts: ["{{question}}"],
   providers: [
     {
       id: "file://./provider.mjs",
-      label: "云帆 Work 3.0（模拟办公环境）",
+      label: "小狗 Work 3.0（模拟办公环境）",
     },
   ],
   tests,

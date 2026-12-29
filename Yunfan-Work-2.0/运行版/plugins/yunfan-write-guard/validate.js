@@ -14,7 +14,7 @@ export function checkExpense(d,trip,items,level,today=dateCN()){
   let sum=0
   for(const x of d.items){
     const key=x.invoice_no?.trim().toUpperCase()
-    if(!key || tickets.has(key) || x.invoice_title!=='云帆科技有限公司')throw Error('请核实票号、重复票据及抬头')
+    if(!key || tickets.has(key) || x.invoice_title!==(process.env.YUNFAN_INVOICE_TITLE || '小狗科技有限公司'))throw Error('请核实票号、重复票据及抬头')
     tickets.add(key)
     if(days(trip.data.start_date,x.date)<0||days(x.date,trip.data.end_date)<0)throw Error('费用日期与行程不符')
     const cost=money(x.amount)

@@ -47,7 +47,7 @@ async function checkLegacy() {
       "15500/eval/eval-16h-2026-12-16T08:55:17",
       "打开3.1评测.command",
     ],
-    ["studio", "云帆工作台", "15510/", "打开云帆评测.command"],
+    ["studio", "小狗工作台", "15510/", "打开小狗评测.command"],
   ]
     .map(
       ([id, name, path, file]) =>
@@ -65,7 +65,7 @@ function original() {
   openBox(
     "原平台与资料",
     `
- <h4>本地评测档案</h4><div class="line">${oldFinal}${["查看执行过程", "云帆三轮评测", "3.0与3.1同题对比", "题目与判分标准"].map((t) => `<a href="./报告/batch-v22-v31-6cHdK1/${t}.html" target="_blank">${t}</a>`).join("")}</div><hr><p>两个旧平台独立启动，工作区分别保存。</p><div id="legacyStatus" aria-live="polite"></div>${online ? b("refreshLegacy", "重新检查") : ""}`,
+ <h4>本地评测档案</h4><div class="line">${oldFinal}${["查看执行过程", "小狗三轮评测", "3.0与3.1同题对比", "题目与判分标准"].map((t) => `<a href="./报告/batch-v22-v31-6cHdK1/${t}.html" target="_blank">${t}</a>`).join("")}</div><hr><p>两个旧平台独立启动，工作区分别保存。</p><div id="legacyStatus" aria-live="polite"></div>${online ? b("refreshLegacy", "重新检查") : ""}`,
   );
   checkLegacy();
 }

@@ -47,8 +47,8 @@ def evidence(r):
 def status(r):return '通过' if r['success'] else '未过'
 def build(rounds):
     code='r31' if rounds else 'v31'
-    title='云帆 3.1 · 三轮横向对比 · 100 题' if rounds else '云帆 3.0 与 3.1 · 同题同轮横向对比 · 300 组'
-    labels=['3.1 · 第 1 轮','3.1 · 第 2 轮','3.1 · 第 3 轮'] if rounds else ['云帆 3.0 · 基线','云帆 3.1 · 候选']
+    title='小狗 3.1 · 三轮横向对比 · 100 题' if rounds else '小狗 3.0 与 3.1 · 同题同轮横向对比 · 300 组'
+    labels=['3.1 · 第 1 轮','3.1 · 第 2 轮','3.1 · 第 3 轮'] if rounds else ['小狗 3.0 · 基线','小狗 3.1 · 候选']
     cols=[runs[1][i::3] for i in range(3)] if rounds else runs
     d=deepcopy(b)
     d['evalId']='eval-'+code+'-2026-12-16T08:55:17'

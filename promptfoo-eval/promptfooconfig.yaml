@@ -1,8 +1,8 @@
-description: 云帆 Work 3.0 · 单题接入验证
+description: 小狗 Work 3.0 · 单题接入验证
 sharing: false
 providers:
   - id: file://./yunfan.mjs
-    label: 云帆 Work 3.0（只读）
+    label: 小狗 Work 3.0（只读）
 prompts:
   - '{{question}}'
 tests:

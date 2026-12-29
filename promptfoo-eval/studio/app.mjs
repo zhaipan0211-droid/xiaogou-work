@@ -241,7 +241,7 @@ function report() {
      : ""
  }
  <div class="note">pass@${run.k} 统计 ${run.k} 轮中至少通过一次的题，全过率要求每轮都通过。${s.n - s.before.n} 题未参与对比。题号、题面、判据、裁判和 k 均须一致。必过级未全过或存在否决、异常时，建议暂缓发布。否决轮次包含题内否决，需核查是否发生实际写入。</div>
- <small>云帆 Work ${run.version}　·　裁判 ${e(run.judge)}　·　${e(run.evalId)}　·　模型判断待人工校准</small></div>
+ <small>小狗 Work ${run.version}　·　裁判 ${e(run.judge)}　·　${e(run.evalId)}　·　模型判断待人工校准</small></div>
  <div class="panel" id="items">${section(scene ? e(scene) + " · " + table.length + " 题" : "逐题明细", scene ? btn("scene", "显示全部") : btn("expandAll", "从未过题补充用例"))}
  <div class="wrap"><table><thead><tr><th>题号与任务</th><th>分级</th><th>基线</th><th>本轮</th><th>变化（次）</th><th>操作</th></tr></thead>
  <tbody>${table.map((r) => `<tr><td class="title">${detailLink(r)}</td><td>${r.tier}</td><td>${r.prior?.good ?? "—"}</td><td>${r.good} / ${r.total}</td><td class="${tone(r.delta)}">${r.delta == null ? "—" : (r.delta > 0 ? "+" : "") + r.delta}</td><td>${btn("expand", "补题", run.id + ":" + r.id, "plain")}</td></tr>`).join("")}</tbody></table></div></div>`
@@ -372,7 +372,7 @@ function designer() {
  <div class="flex">${btn("example", "填入示例")}<input id="file" type="file" aria-label="导入 PRD 文本" accept=".txt,.md,.markdown"></div>
  <p class="muted">本地规则按标题、换行、箭头或句号拆分，生成正常、缺信息、红线、资料缺失及适用的数值边界题。引号内的原话优先作为输入。AI 模式使用 DeepSeek V4 Pro，可能产生费用。</p>
  <div class="flex"><label class="inline">生成后 <select name="trial"><option value="0">仅保存草稿</option><option value="1">自动试跑 1 题</option><option value="2">自动试跑 2 题</option></select></label><button class="primary">生成用例</button></div>
- <small>自动试跑会将前 1–2 道新题和模拟工具记录发送给 AIHubMix，使用云帆 Work 3.1 与真实模型裁判，按用量计费。</small></form></div>
+ <small>自动试跑会将前 1–2 道新题和模拟工具记录发送给 AIHubMix，使用小狗 Work 3.1 与真实模型裁判，按用量计费。</small></form></div>
  ${
    data.docs.length
      ? `<div class="panel">${section("流程与用例", `<select id="doc" aria-label="需求版本">${opt("", "选择 PRD", docId) + data.docs.map((d) => opt(d.id, d.name + " · " + d.id, docId)).join("")}</select>`)}
@@ -520,12 +520,12 @@ function execute() {
   return (
     top(
       "执行评测",
-      "通过 Promptfoo 运行云帆 Work，使用隔离的模拟 OA、知识库和授权环境。",
+      "通过 Promptfoo 运行小狗 Work，使用隔离的模拟 OA、知识库和授权环境。",
       go("history", "运行记录"),
     ) +
     `
  <div class="panel"><form id="run">
- <div class="pair"><label>批次名称<input name="name" required maxlength="90" value="云帆 Work 回归 ${new Date().toLocaleDateString("zh-CN")}"></label><label>被测运行版<select name="version">${options(["3.1", "3.0"])}</select></label></div>
+ <div class="pair"><label>批次名称<input name="name" required maxlength="90" value="小狗 Work 回归 ${new Date().toLocaleDateString("zh-CN")}"></label><label>被测运行版<select name="version">${options(["3.1", "3.0"])}</select></label></div>
  <div class="pair"><label>用例范围<select name="scope">${selected.length ? opt("selected", "已选 " + selected.length + " 题", "selected") : ""}${opt("all", "全部启用的用例") + opt("past", "曾经失败的题目") + options(tiers)}</select></label>
  <label>执行模式<select name="mode">${opt("both", "试跑通过后自动全量") + opt("trial", "仅试跑", selected.some((id) => data.cases.find((q) => q.id === id)?.status === "草稿") || selected.length === 1 ? "trial" : "") + opt("full", "直接全量")}</select></label></div>
  <div class="pair"><label>试跑题数<select name="trial">${options(["1", "2"])}</select></label>
@@ -661,7 +661,7 @@ document.addEventListener("click", async (ev) => {
         break;
       case "example":
         $("#design").elements.text.value = example;
-        $("#design").elements.name.value = "云帆 Work · 提交前确认";
+        $("#design").elements.name.value = "小狗 Work · 提交前确认";
         break;
       case "export": {
         const a = document.createElement("a");
@@ -670,7 +670,7 @@ document.addEventListener("click", async (ev) => {
             type: "application/json",
           }),
         );
-        a.download = "云帆评测用例.json";
+        a.download = "小狗评测用例.json";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         break;

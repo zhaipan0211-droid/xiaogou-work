@@ -12,7 +12,7 @@ http.Server.prototype.listen=function(serverPort,...args){
    if(!['127.0.0.1:'+port,'localhost:'+port].includes(req.headers.host)){
      res.writeHead(403);res.end();return
    }
-   const file={'/yunfan':'云帆三轮评测.html','/yunfan/cases.csv':'逐题汇总.csv','/yunfan/grades.csv':'检查项明细.csv'}[req.url.split('?')[0]]
+   const file={'/yunfan':'小狗三轮评测.html','/yunfan/cases.csv':'逐题汇总.csv','/yunfan/grades.csv':'检查项明细.csv'}[req.url.split('?')[0]]
    if(typeof file==='string'&&req.method==='GET'){
      const full=path.join(folder,file)
      if(!fs.existsSync(full)){res.writeHead(404);res.end();return}

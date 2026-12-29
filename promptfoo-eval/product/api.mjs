@@ -35,7 +35,7 @@ const example = () => {
           sampleRecord: x,
         };
       }),
-    agents: [{ id: "yf31", name: "云帆 Work", version: "3.1" }],
+    agents: [{ id: "yf31", name: "小狗 Work", version: "3.1" }],
     ver: "v2.2",
     trial: 2,
     k: 1,

@@ -4,7 +4,7 @@ import { globSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 const root=resolve("..")
-const dir = resolve(root, '工作区/云帆Work产出')
+const dir = resolve(root, '工作区/小狗Work产出')
 const lookup = (pattern) => {
   const index = pattern.includes('深圳') && !acceptance ? process.argv[2] : undefined
   if (index) assert.match(index,/^[1-9][0-9]*$/)

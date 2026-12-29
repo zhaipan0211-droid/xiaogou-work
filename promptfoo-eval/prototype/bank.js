@@ -20,7 +20,7 @@ const caseFields = (q) =>
   field("用户输入", "prompt", q.prompt, 3) +
   field("预期结果", "state", q.state, 2) +
   (online && !q.id?.startsWith("Q")
-    ? `<label>云帆运行版 · 模拟环境<select name="fixtureId">${opt(
+    ? `<label>小狗运行版 · 模拟环境<select name="fixtureId">${opt(
         [
           ["external", "仅外部文本接口"],
           ...Object.values(orig)

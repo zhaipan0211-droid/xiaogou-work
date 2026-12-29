@@ -65,7 +65,9 @@ export function remember(exec,r){
     if(q===exec.arguments.quarter)state.stats={...v,q}
   }
   if(key==='weknora_read_document' && v.content && /状态[：:]\s*现行/.test(v.content) && v.title?.includes('差旅费用标准与出差申请规定')){
-    const number=v.content.match(/云帆财〔\d{4}〕\s*\d+\s*号/)?.[0]
+    const issuer=(process.env.YUNFAN_INVOICE_TITLE || '小狗科技有限公司').replace(/科技有限公司$/, '')
+    const escaped=issuer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const number=issuer && v.content.match(new RegExp(escaped + '财〔\\d{4}〕\\s*\\d+\\s*号'))?.[0]
     const clause=v.content.match(/第[一二三四五六七八九十0-9]+条/g)
     if(number&&clause)state.policy={sources:[{title:v.title,number,clause:[...new Set(clause)].join('、')}]}
   }

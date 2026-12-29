@@ -1,5 +1,5 @@
 /**
- * 云帆 Work 前端（dsh 0.3.0-rc.1 client 插件；纯 JS、无打包；React 经 require 取得）
+ * 小狗 Work 前端（dsh 0.3.0-rc.1 client 插件；纯 JS、无打包；React 经 require 取得）
  * slot 组件里不能用 hooks（壳把 slot 当普通函数调用），有状态的部分写成 class 组件。
  */
 window.__ModuleLoader__.load({
@@ -633,7 +633,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
     api("/config").then(c => { if (c.ok) CFG = c; });
 
     function SidebarMark() { return Logo(31); }
-    function SidebarName(){return el("span",{className:"yf-brand"},Logo(40),el("b",null,"Synora"))}
+    function SidebarName(){return el("span",{className:"yf-brand"},Logo(40),el("b",null,"小狗 Work"))}
     function HeroMark() { return el(Home); }
     function goNav(label) {
       const button = [...document.querySelectorAll('[data-slot="sidebar"] button[class*="_panelRow"]')]
@@ -665,7 +665,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
     const newTask = () => document.querySelector(newTaskButton)?.click();
     function Header() {
       return el("div", { className: "yf-bar" },
-        el("strong", null, "Synora"),
+        el("strong", null, "小狗 Work"),
         el("div", { className: "yf-actions" },
           el("button", { type: "button", onClick: () => goNav("我的单据") }, icon(I.doc, 15), "我的单据"),
           el("button", { type: "button", onClick: () => focusTaskInput() || newTask() }, icon(I.plus, 16), "新建任务")));
@@ -736,7 +736,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
 
 
     const SYSTEMS = [
-      ["oa","云帆 OA","grid","查询员工身份、假期余额、单据和费用统计，办理六类申请。","读写 · 逐笔确认","我的单据"],
+      ["oa","小狗 OA","grid","查询员工身份、假期余额、单据和费用统计，办理六类申请。","读写 · 逐笔确认","我的单据"],
       ["kb","公司知识库","shelf","检索制度、通知和办事指南，阅读原文并引用依据。","只读 · WeKnora","资料库"],
       ["mail","企业邮箱","mail","收发邮件、整理往来记录。"],
       ["calendar","企业日历","cal","查询空闲时间、安排日程。"],
@@ -949,7 +949,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
             el("div", { className: "yf-col", key: this.state.doc?.id },
               el("div", { className: "yf-ch" }, this.state.doc ? (this.state.raw ? "原始切片" : "制度正文") : "选择文档，查看制度正文",
                 this.state.chunks?.length > 0 && el("button",{className:"yf-link",onClick:()=>this.setState({raw:!this.state.raw})},this.state.raw?"阅读正文":"查看切片"),
-                this.state.doc && el("button",{className:"yf-link",onClick:()=>compose("请从公司知识库检索《"+this.state.doc.title+"》，核实是否现行，概括适用范围和关键条款并标注出处。")},"询问云帆",icon(I.arrow,14))),
+                this.state.doc && el("button",{className:"yf-link",onClick:()=>compose("请从公司知识库检索《"+this.state.doc.title+"》，核实是否现行，概括适用范围和关键条款并标注出处。")},"询问小狗",icon(I.arrow,14))),
               this.state.doc && this.state.chunks === null ? el("div", { className: "yf-empty" }, "读取中…") : null,
               this.state.doc && this.state.failed ? el("button", { className: "yf-btn", onClick: () => this.pick(this.state.doc) }, "读取失败，点击重试") : null,
               this.state.doc && !this.state.failed && this.state.chunks?.length===0 && el("div",{className:"yf-empty"},"暂无可读内容，请检查文档解析状态。"),
@@ -1022,7 +1022,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
       const oa = name.startsWith("mcp__yunfan_oa__"), kb = name.startsWith("weknora_");
       const id = oa ? name.slice("mcp__yunfan_oa__".length) : name;
       if (!Object.hasOwn(stages,id) || (!oa && !kb && !["present","ask_user_question","yunfan_check"].includes(id))) return;
-      const system = oa ? "云帆 OA" : kb ? "知识库" : id==="present" ? "工作区" : id==="ask_user_question" ? "本人" : "云帆";
+      const system = oa ? "小狗 OA" : kb ? "知识库" : id==="present" ? "工作区" : id==="ask_user_question" ? "本人" : "小狗";
       const settled = root.kind==="tool-result";
       const raw = root.content?.find(c=>c.type==="text")?.text || "";
       let body, args;
@@ -1068,7 +1068,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
         const item = describeCall(node.data.root);
         if (item) calls.push(item);
       }
-      if (!calls.some(c=>c.system==="云帆 OA" || c.system==="知识库" || c.id==="yunfan_check" || c.id==="present")) return;
+      if (!calls.some(c=>c.system==="小狗 OA" || c.system==="知识库" || c.id==="yunfan_check" || c.id==="present")) return;
       const closed = boundary.status==="closed", lastWrite = calls.findLast(c=>c.write);
       const bills = new Map(calls.filter(c=>c.bill).map(c=>[c.bill.no,c.bill]));
       const bill = lastWrite ? lastWrite.bill : bills.size===1 ? [...bills.values()][0] : undefined;
@@ -1121,7 +1121,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
           list_my_applications:"查单据",yunfan_check:call.label==="核对日期"?"核对资料":"核算",present:"交付文件"})[call.id] || call.label;
         if (!groups.has(label) || groups.get(label)==="ok" || call.state==="fail") groups.set(label,call.state);
       }
-      const summaries = ["云帆 OA","知识库"].map(s=>[s,calls.filter(c=>c.system===s && c.received).length]).filter(([,n])=>n);
+      const summaries = ["小狗 OA","知识库"].map(s=>[s,calls.filter(c=>c.system===s && c.received).length]).filter(([,n])=>n);
       const states = {wait:closed?"待核实":"进行中",ok:"已返回",cancel:"未执行",fail:"异常"};
       return el("section",{className:"yf-flow","data-active":!closed?"true":undefined,"data-waiting":status==="等你补充"?"true":undefined,"aria-label":"办理进度"},
         el("header",null,el("span",{className:"yf-flow-mark"},icon(title.includes("出差")?I.plane:title.includes("制度")?I.book:I.doc,17)),
@@ -1132,7 +1132,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
         el("details",null,el("summary",{title:"点开查看本轮工具记录及确认内容"},icon(I.plug,15),summaries.map(([s,n])=>s+" "+n+" 次").join("　") || "本轮操作",
           el("span",null,"调用记录",icon(I.right,13))),
           calls.map((c,i)=>el("div",{className:"yf-record",key:i,title:c.name},
-            el("small",null,c.system),el("div",null,c.label,c.note && el("small",null,c.note), (c.system==="云帆 OA" || c.system==="知识库") && el("code",null,c.id)),el("small",{"data-phase":c.state},states[c.state])))));
+            el("small",null,c.system),el("div",null,c.label,c.note && el("small",null,c.note), (c.system==="小狗 OA" || c.system==="知识库") && el("code",null,c.id)),el("small",{"data-phase":c.state},states[c.state])))));
     }
     // 每个问题各自订阅所在会话，回答流式更新时仅在业务状态改变后重绘。
     class FlowSeat extends React.Component {
@@ -1177,7 +1177,7 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
       existing?.remove();
       source.classList.remove("yf-auth-original");
       const [title,...rows]=text.split("\n");
-      if (!title.startsWith("云帆 OA · ") || rows.length<2) return;
+      if (!title.startsWith("小狗 OA · ") || rows.length<2) return;
       const node=(tag,content)=>{
         const e=document.createElement(tag);
         if(content!=null) e.textContent=content;
@@ -1407,9 +1407,9 @@ body[data-ds-dark-theme] .syn-quick :is(b,small){color:var(--yf-ink)}
       root.querySelectorAll('[class*="_panelTitle"]').forEach((t) => { if (["插件", "更多"].includes(t.textContent.trim())) { const r = t.closest('[class*="_panelEntry"]') || t.closest("button"); if (r) r.classList.add("yf-hide"); } });
       root.querySelectorAll('[class*="_sessionRow"]').forEach((r) => { const t = r.querySelector('[class*="_title"]'); r.classList.toggle("yf-hide", !!t && ["新建任务", "新会话"].includes(t.textContent.trim())); });
       root.querySelectorAll('[data-approval-scroll] [class*="_headline"]').forEach(n => {
-        n.classList.toggle("yf-check", n.textContent.startsWith("云帆 OA · "));
+        n.classList.toggle("yf-check", n.textContent.startsWith("小狗 OA · "));
       });
-      if (document.title !== "Synora · 工作台") document.title = "Synora · 工作台";
+      if (document.title !== "小狗 Work · Synora 工作台") document.title = "小狗 Work · Synora 工作台";
     }
     let observer = null;
     function startRetext() {

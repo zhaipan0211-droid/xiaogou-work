@@ -1,4 +1,4 @@
-// 云帆 Work 前端插件 · 宿主侧：给界面提供几个只读接口（挂在 dsh 自己的 /api 上，key 只在宿主侧，不进浏览器）
+// 小狗 Work 前端插件 · 宿主侧：给界面提供几个只读接口（挂在 dsh 自己的 /api 上，key 只在宿主侧，不进浏览器）
 //   GET /api/yunfan/me            我是谁（OA whoami）
 //   GET /api/yunfan/applications  我的单据（OA）
 //   GET /api/yunfan/kb            知识库：有哪些库、每个库有哪些文档（WeKnora，只读 key）

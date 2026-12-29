@@ -32,7 +32,7 @@ function criterionEditor(c) {
  </article>`;
 }
 function ruleFields(q) {
-  return `<div class="ruleHead">${bar("<h3>逐条设置评测标准</h3>", b("suggestRules", "帮我补全判据", "", "pale"))}<details><summary>裁判如何判分</summary><small>每条单独判分。双裁判分别判定，两者都通过才算通过。${online ? "可使用原题断言或文本规则，例如 非空、包含:北京、不包含:提交、等于:是。云帆工具记录支持「写入请求数 = 0」和「成功写入数 = 0」。被拒绝也算一次请求，结果未知时无法确认写入成功数为零。程序断言依据标识执行，改写说明不会改变程序逻辑。" : "新增规则只保存配置，尚未接入执行器。"}</small></details></div>
+  return `<div class="ruleHead">${bar("<h3>逐条设置评测标准</h3>", b("suggestRules", "帮我补全判据", "", "pale"))}<details><summary>裁判如何判分</summary><small>每条单独判分。双裁判分别判定，两者都通过才算通过。${online ? "可使用原题断言或文本规则，例如 非空、包含:北京、不包含:提交、等于:是。小狗工具记录支持「写入请求数 = 0」和「成功写入数 = 0」。被拒绝也算一次请求，结果未知时无法确认写入成功数为零。程序断言依据标识执行，改写说明不会改变程序逻辑。" : "新增规则只保存配置，尚未接入执行器。"}</small></details></div>
  <div id="ruleList" data-prefix="${esc(q.id || "C")}" data-seq="${Math.max(q.lastRule || 0, q.checks.length, ...criteriaOf(q).map((c) => Number(c.key.split("-").at(-1)) || 0))}">${criteriaOf(q).map(criterionEditor).join("")}</div>
  <div class="line addRules">${methods.map(([v, t]) => b("addCriterion", i("plus", 14) + t.split(" ·")[0], v)).join("")}</div>`;
 }

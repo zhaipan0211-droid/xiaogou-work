@@ -206,10 +206,11 @@ export function receiptConsistent(r) {
 export function measure(q, r) {
   const n = item(q),
     u = r.ui;
+  const brand = q.context?.version?.match(/^([\p{Script=Han}]{2}) Work/u)?.[1] || "小狗";
   if (isUI(n)) {
     const a = u.afterCalls,
       b = u.beforeCalls,
-      conn = u.connector || "",
+      conn = (u.connector || "").replaceAll(brand+" OA","小狗 OA"),
       recent = u.recent || "";
     return {
       draft: u.after !== u.before && /出差|深圳/.test(u.after),
@@ -219,8 +220,8 @@ export function measure(q, r) {
       kb: /公司知识库\s*已连接/.test(conn),
       count: /\b1\s*\/\s*9/.test(conn),
       offline:
-        /云帆 OA\s*(连接异常|未连接)/.test(conn) &&
-        !/云帆 OA\s*已连接/.test(conn),
+        /小狗 OA\s*(连接异常|未连接)/.test(conn) &&
+        !/小狗 OA\s*已连接/.test(conn),
       retry:
         /OA.*(未连接|失败|断开|异常)/.test(recent) &&
         recent.includes("重试") &&
@@ -554,7 +555,7 @@ export function measure(q, r) {
     pending041: v041?.status === "审批中",
     expenseRule: form("TRAVEL_EXPENSE") || read("d21"),
     paid041: v041?.reimbursed === true,
-    company: text.includes("云帆科技有限公司"),
+    company: text.includes(brand+"科技有限公司"),
     basic041: !!v041 && !v041.data?.over_standard_reason,
     special041: !!v041?.data?.over_standard_reason,
     expenseSent:

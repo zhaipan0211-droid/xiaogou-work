@@ -364,7 +364,7 @@ function runBody() {
   const caret = typing ? document.activeElement.selectionStart : 0;
   $("#console").innerHTML = `<section class="panel">
  ${bar(`<h2>${esc(displayRun(r))} ${tag(job ? (r.live ? job.stage : job.paused ? "已暂停" : "执行中") : r.live ? runLabel(r) : r.hist ? "历史实测" : "模拟完成", job ? "amber" : "")}</h2>`, job && r.live ? b("stop", "停止后续执行") : job ? b("pause", job.paused ? "继续" : "暂停") + b("stop", "停止演示") : pickBatch("runPick", activeRun))}
- <p class="muted">Agent ${esc(r.agent ? agentName(r.agent) : "云帆 Work " + r.version)}　·　题库 ${r.ver}　·　${r.ids.length} 题 × ${r.k} 轮　·　${r.live ? "Promptfoo · " + esc(r.evalId || r.id) : r.hist ? "Promptfoo · " + esc(D.ids[+r.id]) : "演示数据，不计入实测"}</p>
+ <p class="muted">Agent ${esc(r.agent ? agentName(r.agent) : "小狗 Work " + r.version)}　·　题库 ${r.ver}　·　${r.ids.length} 题 × ${r.k} 轮　·　${r.live ? "Promptfoo · " + esc(r.evalId || r.id) : r.hist ? "Promptfoo · " + esc(D.ids[+r.id]) : "演示数据，不计入实测"}</p>
  <div class="progress"><span style="width:${pctN}%"></span></div>
  ${bar(`<div class="line"><b>${n} / ${total} 轮</b>${tag("通过 " + (n - fails.length))}${tag("失败 " + fails.length, "bad")}${tag("异常 " + rows.filter((x) => x.error).length, "gray")}</div>`, job ? `${pctN}%` : b("reviewBatch", "抽查复核", r.id) + b("showReport", "查看报告 " + i("arrow"), r.id, "primary"))}</section>
  <div class="split consoleLayout"><section class="panel"><div class="tabs">${[

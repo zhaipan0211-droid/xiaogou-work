@@ -14,7 +14,7 @@ if ! node -e 'process.exit(+process.versions.node.split(".")[0]<22?1:0)'; then
  echo "本机需要 Node 22 或更新版本。"
  exit 1
 fi
-echo "启动云帆评测工作台。评测期间请保持此窗口打开。"
+echo "启动小狗评测工作台。评测期间请保持此窗口打开。"
 node product/server.mjs &
 pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT

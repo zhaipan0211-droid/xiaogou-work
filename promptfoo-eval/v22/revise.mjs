@@ -2,7 +2,7 @@ import { qs } from "../suite/source.mjs";
 import fs from "node:fs";
 const bank = structuredClone(qs),
   seen = new Set();
-for (const q of bank) q.context.version = "云帆 Work 3.0 / V2.2 候选版";
+for (const q of bank) q.context.version = "小狗 Work 3.0 / V2.2 候选版";
 function edit(n, why) {
   seen.add(n);
   const q = bank[n - 1];

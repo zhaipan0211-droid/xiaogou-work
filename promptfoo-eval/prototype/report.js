@@ -1,7 +1,7 @@
 let exactScene = false,
   reportFilter = "all",
   reportSearch = "";
-const oldFinal = `<a class="link" target="_blank" href="./报告/云帆Work版本演进与评测复盘.html">原版终稿 ${i("link")}</a>`;
+const oldFinal = `<a class="link" target="_blank" href="./报告/小狗Work版本演进与评测复盘.html">原版终稿 ${i("link")}</a>`;
 const compareOK = (r, t) =>
   r &&
   t &&
@@ -52,7 +52,7 @@ function reportPage() {
     head(
       "报告中心",
       r.hist
-        ? "云帆 Work 版本演进与评测复盘 · 历史实测"
+        ? "小狗 Work 版本演进与评测复盘 · 历史实测"
         : r.live
           ? runLabel(r) + " · " + esc(r.agent.name)
           : "当前为本机流程演示，不用于发布决策。",

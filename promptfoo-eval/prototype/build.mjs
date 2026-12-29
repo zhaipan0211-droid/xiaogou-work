@@ -2,7 +2,7 @@ import { writeEvidence } from "../product/write-evidence.mjs";
 import fs from "node:fs";
 import { histories } from "../studio/history.mjs";
 import { base, read } from "../v22/source.mjs";
-const report = read(base + "报告/云帆Work版本演进与评测复盘.html");
+const report = read(base + "报告/小狗Work版本演进与评测复盘.html");
 const data = JSON.parse(
   report.match(
     /<script id="dataset" type="application\/json">([\s\S]*?)<\/script>/,
@@ -136,5 +136,5 @@ const html = src("index.html")
       .join("\n"),
   )
   .replace("/*DATA*/", () => safe);
-fs.writeFileSync(base + "云帆评测工作台-交互原型.html", html, { mode: 0o600 });
+fs.writeFileSync(base + "小狗评测工作台-交互原型.html", html, { mode: 0o600 });
 console.log("已构建离线原型", html.length);
